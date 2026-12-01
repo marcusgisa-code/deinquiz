@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeinQuiz für Verlage – das tägliche Nachrichten-Quiz aus Ihren Artikeln</title>
+  <meta name="description" content="Jeden Morgen fünf neue Quizfragen zu Ihren Artikeln – im Design Ihrer Zeitung, mit Links zu Ihren Texten und einem Wettkampf zwischen den Stadtteilen. Pilot für Lokalzeitungen und Verlage." />
+  <link rel="canonical" href="https://deinquiz.lol/unternehmen.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DeinQuiz" />
+  <meta property="og:title" content="DeinQuiz für Verlage – das tägliche Quiz aus Ihren Artikeln" />
+  <meta property="og:description" content="Fünf neue Fragen jeden Morgen, aus Ihren eigenen Artikeln, in Ihrem Design. Pilot für Lokalzeitungen und Verlage." />
+  <meta property="og:url" content="https://deinquiz.lol/unternehmen.html" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:image" content="https://deinquiz.lol/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;0,700;1,700&family=Public+Sans:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      --bg: #F4F1EA; --surface: #FFFFFF; --ink: #13212B; --ink-soft: #4C5763; --line: #E4DED1;
+      --petrol: #0B5C63; --petrol-deep: #073E43; --sun: #F2B33D; --sun-dark: #C98E1F; --sun-soft: #FCEBC4;
+      --coral: #E4664A; --mint: #DCEFEA; --ok: #1E7A55; --ok-soft: #E2F3EA;
+      --display: 'Newsreader', Georgia, serif;
+      --body: 'Public Sans', system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.5; }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+    /* Kopf */
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 11px; background: var(--petrol); color: var(--sun); display: grid; place-items: center; font: 700 24px/1 var(--display); transform: rotate(-6deg); box-shadow: 3px 3px 0 var(--sun); }
+    .brand-word { font: 700 24px/1 var(--display); }
+    .brand-word span { color: var(--petrol); }
+    .brand-tag { font: 600 12px/1 var(--body); color: var(--ink-soft); letter-spacing: 0.06em; text-transform: uppercase; margin-left: 4px; }
+    .top-link { font: 600 14px/1 var(--body); text-decoration: none; padding: 10px 14px; border-radius: 99px; border: 1.5px solid var(--line); background: #fff; white-space: nowrap; }
+    @media (max-width: 420px) { .brand-tag { display: none; } }
+
+    /* Hero */
+    .hero { background: var(--petrol); color: #fff; border-radius: 28px; padding: 30px 22px; display: grid; gap: 28px; position: relative; overflow: hidden; }
+    .hero::after { content: "?"; position: absolute; left: -30px; bottom: -90px; font: 700 300px/1 var(--display); color: rgba(255,255,255,0.05); transform: rotate(-10deg); pointer-events: none; }
+    .hero > * { position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-self: flex-start; background: rgba(255,255,255,0.12); padding: 7px 12px; border-radius: 99px; font: 600 13px/1 var(--body); }
+    .hero h1 { font: 700 clamp(36px, 8vw, 60px)/1.04 var(--display); letter-spacing: -0.02em; margin: 16px 0 14px; max-width: 14ch; }
+    .hero h1 em { color: var(--sun); }
+    .hero .lead { font-size: 18px; line-height: 1.5; color: rgba(255,255,255,0.88); max-width: 40ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 22px; border-radius: 16px; font: 800 17px/1.2 var(--body); text-decoration: none; border: 0; cursor: pointer; }
+    .btn-sun { background: var(--sun); color: var(--ink); box-shadow: 0 5px 0 var(--sun-dark); }
+    .btn-ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.55); }
+    .btn-petrol { background: var(--petrol); color: #fff; box-shadow: 0 5px 0 var(--petrol-deep); }
+
+    /* Handy-Vorschau im Hero */
+    .phone { justify-self: center; width: 290px; background: var(--bg); border-radius: 30px; box-shadow: 0 0 0 7px #1b2530, 0 24px 50px rgba(0,0,0,0.3); overflow: hidden; color: var(--ink); }
+    .paper-bar { background: #fff; border-bottom: 1px solid var(--line); padding: 14px 16px 10px; text-align: center; }
+    .paper-name { font: 700 19px/1 var(--display); letter-spacing: 0.01em; }
+    .paper-sub { font: 600 10px/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-top: 5px; }
+    .phone-body { padding: 14px; display: grid; gap: 9px; }
+    .ph-tag { font: 700 10px/1 var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--coral); }
+    .ph-progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .ph-progress i { height: 5px; border-radius: 9px; background: #E2DCCD; }
+    .ph-progress i.ok { background: var(--ok); }
+    .ph-progress i.now { background: var(--petrol); }
+    .ph-q { font: 600 17px/1.25 var(--display); }
+    .ph-a { display: flex; align-items: center; gap: 9px; background: #fff; border: 2px solid var(--line); border-radius: 13px; padding: 9px 10px; font: 600 13.5px/1.2 var(--body); }
+    .ph-a b { width: 24px; height: 24px; border-radius: 7px; background: var(--bg); display: grid; place-items: center; font-size: 12px; flex: none; }
+    .ph-a.ok { border-color: var(--ok); background: var(--ok-soft); }
+    .ph-a.ok b { background: var(--ok); color: #fff; }
+    .ph-a.dim { opacity: 0.4; }
+    .ph-fb { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+    .ph-fb strong { font: 700 15px/1.2 var(--display); color: var(--ok); }
+    .ph-fb a { display: block; margin-top: 4px; font: 600 12px/1.3 var(--body); color: var(--petrol); text-decoration: none; }
+    .ph-rank { background: var(--mint); border-radius: 12px; padding: 8px 10px; font: 600 12px/1.35 var(--body); }
+
+    /* Abschnitte */
+    section.block { padding: 56px 0 8px; }
+    .kicker { font: 700 12px/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); }
+    h2 { font: 700 clamp(28px, 5vw, 40px)/1.1 var(--display); letter-spacing: -0.01em; margin: 10px 0 14px; max-width: 22ch; }
+    .intro { font-size: 17px; color: var(--ink-soft); max-width: 60ch; }
+    .grid3 { display: grid; gap: 16px; margin-top: 26px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+    .card .icon { width: 46px; height: 46px; border-radius: 14px; background: var(--sun-soft); display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; }
+    .card h3 { font: 700 21px/1.2 var(--display); margin-bottom: 8px; }
+    .card p { color: var(--ink-soft); font-size: 15.5px; }
+
+    .steps { counter-reset: step; display: grid; gap: 14px; margin-top: 26px; }
+    .step { display: grid; grid-template-columns: 48px 1fr; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+    .step::before { counter-increment: step; content: counter(step); width: 48px; height: 48px; border-radius: 50%; background: var(--petrol); color: var(--sun); display: grid; place-items: center; font: 700 24px/1 var(--display); }
+    .step h3 { font: 700 20px/1.2 var(--display); margin: 4px 0 6px; }
+    .step p { color: var(--ink-soft); font-size: 15.5px; }
+
+    .features { list-style: none; display: grid; gap: 10px; margin-top: 24px; }
+    .features li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; font-size: 15.5px; }
+    .features li::before { content: "✓"; width: 28px; height: 28px; border-radius: 50%; background: var(--ok-soft); color: var(--ok); display: grid; place-items: center; font-weight: 800; }
+    .features b { display: block; font-weight: 700; color: var(--ink); }
+    .features span { color: var(--ink-soft); }
+
+    .pilot { margin-top: 56px; background: var(--sun-soft); border: 2px solid var(--sun); border-radius: 28px; padding: 28px 22px; display: grid; gap: 18px; }
+    .pilot h2 { margin-top: 6px; }
+    .pilot ul { list-style: none; display: grid; gap: 8px; font-size: 16px; }
+    .pilot li::before { content: "→ "; color: var(--sun-dark); font-weight: 800; }
+
+    .also { display: grid; gap: 12px; margin-top: 22px; }
+    .also div { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+    .also b { font: 700 18px/1.2 var(--display); display: block; margin-bottom: 4px; }
+    .also span { color: var(--ink-soft); font-size: 15px; }
+
+    .about { margin-top: 56px; display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 22px; }
+    .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--petrol); color: var(--sun); display: grid; place-items: center; font: 700 26px/1 var(--display); }
+    .about h3 { font: 700 22px/1.2 var(--display); margin-bottom: 6px; }
+    .about p { color: var(--ink-soft); font-size: 16px; }
+    .about .mail { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--petrol); }
+
+    .faq { margin-top: 22px; display: grid; gap: 10px; }
+    .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; }
+    .faq summary { cursor: pointer; font: 700 16.5px/1.35 var(--body); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--petrol); font-weight: 800; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details p { margin-top: 8px; color: var(--ink-soft); font-size: 15.5px; }
+
+    .final { margin: 56px 0 24px; text-align: center; background: var(--petrol); color: #fff; border-radius: 28px; padding: 34px 22px; }
+    .final h2 { margin: 0 auto 10px; color: #fff; }
+    .final p { color: rgba(255,255,255,0.85); max-width: 46ch; margin: 0 auto 22px; }
+
+    footer { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; font-size: 13px; color: var(--ink-soft); padding: 8px 0 32px; }
+    footer a { text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (min-width: 860px) {
+      .hero { grid-template-columns: 1.25fr 1fr; align-items: center; padding: 48px 44px; }
+      .grid3 { grid-template-columns: repeat(3, 1fr); }
+      .features { grid-template-columns: 1fr 1fr; }
+      .pilot { grid-template-columns: 1.2fr 1fr; align-items: center; padding: 36px 40px; }
+      .also { grid-template-columns: repeat(3, 1fr); }
+      .about { grid-template-columns: 96px 1fr; padding: 28px; }
+      .avatar { width: 96px; height: 96px; font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">?</span>
+        <span class="brand-word">Dein<span>Quiz</span></span>
+        <span class="brand-tag">für Verlage</span>
+      </a>
+      <a class="top-link" href="index.html">Zum Quiz</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Für Lokalzeitungen &amp; Verlage</span>
+        <h1>Ein tägliches Quiz aus <em>Ihren</em> Artikeln.</h1>
+        <p class="lead">Jeden Morgen fünf neue Fragen zu den Nachrichten des Tages – im Design Ihrer Zeitung, mit Links zu Ihren Texten und einem Wettkampf zwischen den Stadtteilen. Damit Ihre Leserinnen und Leser nicht nur lesen, sondern mitspielen, teilen und wiederkommen.</p>
+        <div class="cta-row">
+          <a class="btn btn-sun" href="#pilot">Pilot anfragen</a>
+          <a class="btn btn-ghost" href="index.html">Live-Beispiel ansehen</a>
+        </div>
+      </div>
+      <div class="phone" role="img" aria-label="Beispiel: Tagesquiz im Design einer fiktiven Lokalzeitung">
+        <div class="paper-bar">
+          <div class="paper-name">Musterstädter Rundschau</div>
+          <div class="paper-sub">Das Tagesquiz</div>
+        </div>
+        <div class="phone-body">
+          <div class="ph-tag">Frage 3 von 5 · Lokales</div>
+          <div class="ph-progress"><i class="ok"></i><i class="ok"></i><i class="now"></i><i></i><i></i></div>
+          <div class="ph-q">Wo soll die neue Fahrradbrücke über den Fluss gebaut werden?</div>
+          <div class="ph-a dim"><b>A</b>Am Stadthafen</div>
+          <div class="ph-a ok"><b>B</b>An der Lindenwiese</div>
+          <div class="ph-a dim"><b>C</b>Beim Bahnhof Nord</div>
+          <div class="ph-fb"><strong>Richtig!</strong><a>Mehr dazu in der Rundschau ↗</a></div>
+          <div class="ph-rank">📍 Ihr Stadtteil <b>Altstadt</b> liegt heute auf Platz 2</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="kicker">Warum ein Quiz?</div>
+      <h2>Ein täglicher Grund, wiederzukommen.</h2>
+      <p class="intro">Nachrichten liest man – ein Quiz spielt man. Und wer mitspielt, kommt am nächsten Tag wieder, vergleicht sich mit Freunden und klickt auf die Artikel dahinter.</p>
+      <div class="grid3">
+        <div class="card">
+          <div class="icon">📅</div>
+          <h3>Gewohnheit statt Zufallsbesuch</h3>
+          <p>Gleiche Fragen für alle, jeden Tag neu: Das Ergebnis lässt sich als kleines Farbraster per WhatsApp teilen – ohne die Lösungen zu verraten. Genau dieses Prinzip hat Wortspiele wie Wordle zum täglichen Ritual gemacht.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔗</div>
+          <h3>Klicks auf Ihre Artikel</h3>
+          <p>Nach jeder Antwort führt „Mehr dazu“ direkt zum passenden Artikel. Das Quiz ist kein Ersatz für Ihre Inhalte, sondern ein Einstieg in sie.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📍</div>
+          <h3>Lokaler Ehrgeiz</h3>
+          <p>Wer möchte, spielt für seinen Stadtteil oder seine Postleitzahl. „Welcher Stadtteil weiß am meisten?“ – ein Wettkampf, den nur eine Lokalzeitung bieten kann.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="kicker">So funktioniert's</div>
+      <h2>Kaum Aufwand für Ihre Redaktion.</h2>
+      <div class="steps">
+        <div class="step"><div>
+          <h3>Ihre Artikel als Quelle</h3>
+          <p>Ich binde den RSS-Feed oder die Schnittstelle Ihrer Website an. Ihre Redaktion muss dafür nichts zusätzlich schreiben.</p>
+        </div></div>
+        <div class="step"><div>
+          <h3>Jeden Morgen fünf neue Fragen</h3>
+          <p>Eine KI schreibt aus Ihren aktuellen Artikeln fünf Fragen in lockerem Ton. Eine automatische Prüfung stellt sicher, dass jede richtige Antwort wörtlich im Artikel steht – Fragen ohne Beleg werden verworfen. Auf Wunsch gibt Ihre Redaktion die Fragen vor der Veröffentlichung frei.</p>
+        </div></div>
+        <div class="step"><div>
+          <h3>Auf Ihrer Website, in Ihrem Look</h3>
+          <p>Als eigene Unterseite oder eingebettet in Ihr Portal – mit Ihrem Logo, Ihren Farben und Ihrer Schrift. Ihre Leser spielen ohne Anmeldung, direkt im Browser, auf dem Handy wie am Rechner.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="kicker">Was drin ist</div>
+      <h2>Alles, was ein tägliches Quiz braucht.</h2>
+      <ul class="features">
+        <li><div><b>Tagesquiz aus Ihren Artikeln</b><span>Fünf Fragen pro Tag, automatisch erstellt und geprüft.</span></div></li>
+        <li><div><b>Ihr Design</b><span>Logo, Farben und Schrift Ihrer Zeitung.</span></div></li>
+        <li><div><b>Stadtteil-Wettkampf</b><span>Rangliste nach Postleitzahl oder Stadtteil.</span></div></li>
+        <li><div><b>Teilen per WhatsApp &amp; Co.</b><span>Ergebnis als Farbraster mit Link zu Ihrer Seite.</span></div></li>
+        <li><div><b>Redaktionelle Kontrolle</b><span>Freigabe vor Veröffentlichung oder Löschen einzelner Fragen jederzeit.</span></div></li>
+        <li><div><b>Ohne Konto, ohne Werbe-Tracker</b><span>Leser spielen sofort los – keine Registrierung nötig.</span></div></li>
+        <li><div><b>Auf Wunsch: Dauer-Quiz</b><span>Zusätzlich ein Wissensquiz mit Fragen zu Ihrer Region.</span></div></li>
+        <li><div><b>Persönliche Betreuung</b><span>Ein fester Ansprechpartner statt einer Hotline.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="pilot" id="pilot">
+      <div>
+        <div class="kicker">Pilot-Angebot</div>
+        <h2>Für die ersten drei Verlage: drei Monate zum Einführungspreis.</h2>
+        <ul>
+          <li>Einrichtung im Design Ihrer Zeitung inklusive</li>
+          <li>Tagesquiz aus Ihren Artikeln, ab dem ersten Tag</li>
+          <li>Gemeinsame Auswertung nach drei Monaten: Wie viele spielen mit, wie oft wird geklickt?</li>
+          <li>Danach monatlich kündbar</li>
+        </ul>
+      </div>
+      <div>
+        <p style="margin-bottom:16px;font-size:16px">Schreiben Sie mir kurz, für welche Zeitung oder welches Portal – ich melde mich mit einem Vorschlag und einem Beispiel-Quiz aus Ihren aktuellen Artikeln.</p>
+        <a class="btn btn-petrol" href="mailto:support@deinquiz.lol?subject=Pilot%20Tagesquiz%20f%C3%BCr%20unseren%20Verlag&amp;body=Guten%20Tag%20Herr%20Gisa%2C%0A%0Awir%20interessieren%20uns%20f%C3%BCr%20einen%20Pilot%20des%20Tagesquiz.%0A%0AZeitung%20%2F%20Portal%3A%20%0AWebsite%3A%20%0AAnsprechpartner%3A%20%0ATelefon%20(optional)%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Pilot anfragen</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="kicker">Auch für andere</div>
+      <h2>Kein Verlag? Sprechen Sie mich trotzdem an.</h2>
+      <div class="also">
+        <div><b>Unternehmen</b><span>Quiz für Einarbeitung, Schulung oder Produktwissen – mit Rangliste nach Teams.</span></div>
+        <div><b>Events &amp; Messen</b><span>Quiz am Stand oder auf der Firmenfeier, mit Gewinnspiel und Live-Rangliste.</span></div>
+        <div><b>Städte &amp; Vereine</b><span>Heimatquiz, Stadtjubiläum oder Vereinsquiz – mit Fragen zu Ihrem Ort.</span></div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="avatar" aria-hidden="true">MG</div>
+      <div>
+        <h3>Ich bin Marcus Gisa.</h3>
+        <p>Ich entwickle DeinQuiz – ein Wissensquiz, das bereits kostenlos online läuft, mit über 2.000 Fragen, einem Wettkampf nach Postleitzahl und dem täglichen Nachrichten-Quiz. Für Sie baue ich daraus Ihr eigenes Quiz. Sie sprechen dabei immer direkt mit mir.</p>
+        <a class="mail" href="mailto:support@deinquiz.lol?subject=DeinQuiz%20f%C3%BCr%20unseren%20Verlag">support@deinquiz.lol</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="kicker">Häufige Fragen</div>
+      <h2>Was Verlage meist wissen wollen.</h2>
+      <div class="faq">
+        <details>
+          <summary>Was passiert, wenn eine Frage falsch ist?</summary>
+          <p>Jede richtige Antwort muss wörtlich in Ihrem Artikel belegt sein, sonst wird die Frage gar nicht erst veröffentlicht. Sollte trotzdem etwas nicht passen, lässt sich eine Frage in Sekunden löschen. Wenn Sie es ganz sicher möchten, gibt Ihre Redaktion die fünf Fragen morgens frei.</p>
+        </details>
+        <details>
+          <summary>Wie viel Arbeit macht das für unsere Redaktion?</summary>
+          <p>Im Normalfall keine: Die Fragen entstehen automatisch aus den Artikeln, die Sie ohnehin veröffentlichen. Mit Freigabe sind es wenige Minuten am Morgen.</p>
+        </details>
+        <details>
+          <summary>Welche Themen kommen ins Quiz?</summary>
+          <p>Eine bunte Mischung aus Ihren Ressorts – Lokales, Sport, Kultur, Wirtschaft. Meldungen über Unglücke, Gewalt oder Verbrechen werden bewusst ausgelassen, die Fragen bleiben politisch neutral.</p>
+        </details>
+        <details>
+          <summary>Brauchen Ihre Leser ein Konto?</summary>
+          <p>Nein. Man spielt sofort im Browser. Wer möchte, gibt für die Stadtteil-Rangliste einen Spitznamen und die Postleitzahl an.</p>
+        </details>
+        <details>
+          <summary>Was brauchen Sie technisch von uns?</summary>
+          <p>Einen RSS-Feed oder eine Schnittstelle Ihrer Artikel sowie Logo und Farben. Das Quiz läuft auf einer eigenen Unterseite oder wird per Einbettung in Ihre Website eingebunden.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final">
+      <h2>Lust auf einen Test mit Ihren Artikeln?</h2>
+      <p>Ich erstelle Ihnen unverbindlich ein Beispiel-Quiz aus Ihren aktuellen Meldungen – dann sehen Sie, wie es sich für Ihre Leser anfühlt.</p>
+      <a class="btn btn-sun" href="mailto:support@deinquiz.lol?subject=Beispiel-Quiz%20aus%20unseren%20Artikeln&amp;body=Guten%20Tag%20Herr%20Gisa%2C%0A%0Abitte%20erstellen%20Sie%20uns%20ein%20Beispiel-Quiz.%0A%0AZeitung%20%2F%20Portal%3A%20%0AWebsite%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Beispiel-Quiz anfragen</a>
+    </section>
+
+    <footer>
+      <a href="index.html">Zum Quiz</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </footer>
+  </div>
+</body>
+</html>
