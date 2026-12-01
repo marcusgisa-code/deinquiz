@@ -4952,8 +4952,10 @@
     function showClaimForm(run) {
       const p = loadProfile();
       els.goClaimName.value = run.username && run.username !== "Anonym" ? run.username : p.name;
-      els.goClaimPlz.value = "";
+      // Schon bekannte PLZ (gemerkt oder auf der Startseite eingetippt) vorausfüllen.
+      els.goClaimPlz.value = isRealPlz(els.plzInput.value.trim()) ? els.plzInput.value.trim() : p.plz;
       if (els.goClaimPlzHint) { els.goClaimPlzHint.textContent = ""; els.goClaimPlzHint.classList.remove("is-bad"); }
+      if (els.goClaimPlz.value) refreshPlzHint(els.goClaimPlz, els.goClaimPlzHint);
       els.goClaimError.classList.add("hidden");
       els.goClaimBtn.disabled = false;
       els.goClaimBtn.textContent = "Eintragen";
@@ -4992,6 +4994,12 @@
       els.usernameInput.value = name;
       els.plzInput.value = plz;
       state.username = name || "Anonym";
+      // Auch die folgenden Runden ("Nochmal spielen" startet ohne Startseite)
+      // zählen ab jetzt für diese PLZ, statt wieder anonym zu laufen.
+      state.plz = plz;
+      if (typeof window.loadDistrictSeenIds === "function") {
+        window.loadDistrictSeenIds(plz).then(ids => { if (state.plz === plz) state.districtSeenIds = new Set(ids || []); }).catch(() => {});
+      }
       saveOrtsname(plz, check.ort);
       refreshPlzHint(els.plzInput, els.plzHint);
 
