@@ -2210,6 +2210,53 @@
     .go-claim-error { margin: 8px 0 0; font-size: 14px; color: var(--bad); font-weight: 600; }
     .go-claim-done { font: 600 15px/1.4 var(--font-body); color: var(--ok); }
     .home-details summary b { color: var(--sun); }
+
+    /* ── Tagesquiz ─────────────────────────────────────────────────── */
+    .home-side { display: grid; gap: 18px; align-content: start; }
+    .daily-card { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+    .daily-cal { width: 64px; border-radius: 14px; overflow: hidden; text-align: center; border: 1.5px solid var(--border); background: #fff; }
+    .daily-cal b { display: block; background: var(--coral); color: #fff; font: 700 11px/1 var(--font-body); padding: 6px 0; letter-spacing: 0.08em; }
+    .daily-cal span { display: block; font: 700 28px/1 var(--font-display); padding: 8px 0 10px; }
+    .daily-card h3 { margin: 0 0 4px; font: 700 22px/1.15 var(--font-display); }
+    .daily-card p { margin: 0; color: var(--text-muted); font-size: 15px; line-height: 1.4; }
+    .daily-card .daily-btn {
+      grid-column: 1 / -1; width: 100%; padding: 15px; border-radius: 18px; cursor: pointer;
+      background: transparent; border: 2px solid var(--text-main); color: var(--text-main); font: 700 16px/1.2 var(--font-body);
+    }
+    .daily-card .daily-btn.is-primary { background: var(--coral); border-color: var(--coral); color: #fff; }
+    .daily-new { display: inline-block; background: var(--coral); color: #fff; font: 700 10px/1 var(--font-body); letter-spacing: 0.08em; padding: 4px 7px; border-radius: 6px; vertical-align: 4px; margin-left: 6px; }
+
+    .daily-screen { width: 100%; max-width: 640px; margin: 0 auto; background: var(--shell); border: 1px solid var(--border); border-radius: 28px; padding: 22px 24px 24px; box-shadow: var(--shadow-soft); }
+    .daily-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .daily-head .daily-tag { font: 700 12px/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--coral); }
+    .daily-head .daily-close { margin-left: auto; background: none; border: 0; cursor: pointer; font: 600 14px/1 var(--font-body); color: var(--text-muted); padding: 8px; }
+    .daily-progress { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: 12px; }
+    .daily-progress i { height: 6px; border-radius: 9px; background: #E2DCCD; }
+    .daily-progress i.ok { background: var(--ok); }
+    .daily-progress i.bad { background: var(--bad); }
+    .daily-progress i.now { background: var(--primary); }
+    .daily-source { display: inline-block; margin-top: 10px; font: 600 14px/1.3 var(--font-body); color: var(--primary); text-decoration: none; }
+    .daily-source:hover { text-decoration: underline; }
+    .daily-answers .answer-row { cursor: pointer; }
+    .result-points.fb { font-size: inherit; font-weight: inherit; line-height: inherit; color: inherit; }
+    .below-panel .continue-btn { text-transform: none; letter-spacing: 0; }
+    .timer-bar-track.is-penalty + .tb-timer-num { color: var(--bad); }
+
+    .daily-result { display: grid; gap: 16px; text-align: center; padding-top: 4px; }
+    .daily-result .daily-tag { font: 700 12px/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--coral); }
+    .daily-result h2 { margin: 0; font: 700 34px/1.05 var(--font-display); }
+    .daily-grid { display: grid; grid-template-columns: repeat(5, 46px); gap: 8px; justify-content: center; }
+    .daily-grid i { height: 46px; border-radius: 12px; background: var(--ok); }
+    .daily-grid i.bad { background: var(--bad); }
+    .daily-share-preview { font: 500 13px/1.5 ui-monospace, Menlo, monospace; background: #fff; border: 1.5px dashed var(--border); border-radius: 14px; padding: 12px; text-align: left; white-space: pre-line; }
+    .daily-countdown { font-size: 14px; color: var(--text-muted); }
+    .daily-review { text-align: left; display: grid; gap: 8px; }
+    .daily-review-item { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; font-size: 14px; line-height: 1.4; }
+    .daily-review-item b { color: var(--ok); }
+    .daily-review-item.bad { border-color: #F1C9CF; }
+    .daily-review-item a { color: var(--primary); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .daily-result .go-btns { padding: 0; }
+    @media (max-width: 520px) { .daily-screen { padding: 16px 16px 18px; } }
     .go-btns { padding: 4px 0 0; display: grid; gap: 10px; }
     .go-btn { width: 100%; border-radius: 18px; padding: 17px; font: 800 17px/1.2 var(--font-body); }
     .go-btn-primary { background: var(--sun); color: var(--text-main); box-shadow: 0 5px 0 var(--sun-dark); }
@@ -2273,6 +2320,16 @@
           <button id="training-btn" class="home-training" type="button">Erst mal üben? <u>Training ohne Wertung</u></button>
         </section>
 
+        <div class="home-side">
+        <section class="home-card daily-card hidden" id="daily-card">
+          <div class="daily-cal"><b id="daily-cal-month">DEZ</b><span id="daily-cal-day">2</span></div>
+          <div>
+            <h3 id="daily-card-title">Tagesquiz<span class="daily-new">NEU</span></h3>
+            <p id="daily-card-text">10 Fragen zu den aktuellen Nachrichten – für alle gleich, jeden Tag neu.</p>
+          </div>
+          <button type="button" class="daily-btn is-primary" id="daily-card-btn">Heutiges Tagesquiz spielen</button>
+        </section>
+
         <section class="home-card hidden" id="home-ranking">
           <div class="home-card-head">
             <h3>Bezirks-Rangliste</h3>
@@ -2281,6 +2338,7 @@
           <ol class="home-rank" id="home-rank-list"></ol>
           <div class="home-rank-cta">📍 Dein Bezirk ist noch nicht dabei? <b>Spiel eine Runde und trag ihn danach ein.</b></div>
         </section>
+        </div>
 
         <footer class="home-foot">
           <a href="impressum.html">Impressum</a>
@@ -2450,6 +2508,51 @@
             <span aria-hidden="true">·</span>
             <button id="go-menu-btn" class="go-link" type="button">Startseite</button>
           </div>
+        </div>
+      </div>
+    </section>
+    <section id="screen-daily" class="screen hidden">
+      <div class="daily-screen">
+        <div id="daily-play">
+          <div class="daily-head">
+            <span class="brand-mark brand-mark-sm" aria-hidden="true">?</span>
+            <span class="daily-tag" id="daily-tag">Tagesquiz</span>
+            <button type="button" class="daily-close" id="daily-close">✕ Beenden</button>
+          </div>
+          <div class="daily-progress" id="daily-progress"></div>
+          <div class="tb-timer-row" id="daily-timer-row">
+            <div class="timer-bar-track" id="daily-timer">
+              <div class="timer-bar-fill" id="daily-timer-fill"></div>
+            </div>
+            <span class="tb-timer-num"><span id="daily-timer-num">25</span><span class="tb-timer-sek">s</span></span>
+          </div>
+          <div class="question-box" style="margin-top:14px">
+            <div class="quiz-info-category" id="daily-category">Nachrichten</div>
+            <div class="question-text" id="daily-question">…</div>
+          </div>
+          <div class="answers daily-answers" id="daily-answers"></div>
+          <div class="below-panel hidden" id="daily-feedback">
+            <div class="result-points fb" id="daily-fb">
+              <div class="fb-row"><span class="fb-title" id="daily-fb-title"></span></div>
+              <p class="fb-sub" id="daily-fb-sub"></p>
+              <a class="daily-source" id="daily-fb-source" target="_blank" rel="noopener"></a>
+            </div>
+            <button type="button" class="continue-btn" id="daily-next">Weiter</button>
+          </div>
+        </div>
+
+        <div class="daily-result hidden" id="daily-result">
+          <div class="daily-tag" id="daily-result-tag">Tagesquiz</div>
+          <h2 id="daily-result-title">8 von 10 richtig</h2>
+          <div class="daily-grid" id="daily-grid"></div>
+          <div class="daily-share-preview" id="daily-share-preview"></div>
+          <div class="daily-countdown" id="daily-countdown"></div>
+          <div class="go-btns">
+            <button type="button" class="go-btn go-btn-primary" id="daily-share">Ergebnis teilen</button>
+            <button type="button" class="go-btn go-btn-outline" id="daily-to-game">Weiterspielen im Wettkampf</button>
+            <div class="go-links"><button type="button" class="go-link" id="daily-home">Startseite</button></div>
+          </div>
+          <div class="daily-review" id="daily-review"></div>
         </div>
       </div>
     </section>
@@ -2842,7 +2945,8 @@
       welcome: document.getElementById("screen-welcome"),
       quiz: document.getElementById("screen-quiz"),
       highscore: document.getElementById("screen-highscore"),
-      edit: document.getElementById("screen-edit")
+      edit: document.getElementById("screen-edit"),
+      daily: document.getElementById("screen-daily")
     };
 
     const els = {
@@ -4867,6 +4971,265 @@
       document.addEventListener("DOMContentLoaded", loadHomeRanking);
     } else {
       loadHomeRanking();
+    }
+
+    // ── Tagesquiz ────────────────────────────────────────────────────────
+    // Eigener, schlanker Ablauf (10 Fragen, kein Game Over) – unabhängig vom
+    // Wettkampf-Code. Fragen kommen vom Worker (GET /daily), erzeugt jeden
+    // Morgen aus den aktuellen Nachrichten.
+    const DAILY_LAUNCH = "2026-12-01";
+    const DAILY_TIME = 25;
+    const DAILY_RESULT_KEY = "deinquiz_daily_result";
+    const daily = { data: null, idx: 0, results: [], timer: null, timeLeft: 0, answered: false };
+    const $d = id => document.getElementById(id);
+
+    function berlinToday() {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());
+    }
+    function dailyNumber(date) {
+      return Math.round((Date.parse(date) - Date.parse(DAILY_LAUNCH)) / 86400000) + 1;
+    }
+    function loadDailyResult(date) {
+      try {
+        const r = JSON.parse(localStorage.getItem(DAILY_RESULT_KEY) || "null");
+        return r && r.date === date && Array.isArray(r.results) ? r : null;
+      } catch (e) { return null; }
+    }
+    function saveDailyResult(date, results) {
+      try { localStorage.setItem(DAILY_RESULT_KEY, JSON.stringify({ date, results })); } catch (e) { /* ignoriert */ }
+    }
+
+    // Austauschbar, damit sich das Tagesquiz lokal auch ohne Worker testen lässt.
+    window.fetchDailyQuiz = async function () {
+      const res = await fetch(`${API_URL}/daily`, { cache: "no-store" });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data && Array.isArray(data.questions) && data.questions.length ? data : null;
+    };
+
+    async function refreshDailyCard() {
+      const card = $d("daily-card");
+      if (!card) return;
+      let data = null;
+      try { data = await window.fetchDailyQuiz(); } catch (e) { data = null; }
+      if (!data) { card.classList.add("hidden"); return; }
+      daily.data = data;
+      const d = new Date(data.date + "T12:00:00");
+      $d("daily-cal-month").textContent = d.toLocaleDateString("de-DE", { month: "short" }).replace(".", "").toUpperCase();
+      $d("daily-cal-day").textContent = String(d.getDate());
+      const nr = dailyNumber(data.date);
+      const done = loadDailyResult(data.date);
+      const btn = $d("daily-card-btn");
+      if (done) {
+        const ok = done.results.filter(Boolean).length;
+        $d("daily-card-title").innerHTML = `Tagesquiz Nr. ${nr}`;
+        $d("daily-card-text").textContent = `Geschafft: ${ok} von ${done.results.length} richtig. Morgen gibt's neue Fragen.`;
+        btn.textContent = "Ergebnis ansehen & teilen";
+        btn.classList.remove("is-primary");
+      } else {
+        $d("daily-card-title").innerHTML = `Tagesquiz Nr. ${nr}<span class="daily-new">NEU</span>`;
+        $d("daily-card-text").textContent = `${data.questions.length} Fragen zu den aktuellen Nachrichten – für alle gleich, jeden Tag neu.`;
+        btn.textContent = "Heutiges Tagesquiz spielen";
+        btn.classList.add("is-primary");
+      }
+      card.classList.remove("hidden");
+    }
+
+    function startDaily() {
+      if (!daily.data) return;
+      const done = loadDailyResult(daily.data.date);
+      showScreen("daily");
+      window.scrollTo({ top: 0 });
+      if (done) {
+        daily.results = done.results;
+        showDailyResult();
+        return;
+      }
+      daily.idx = 0;
+      daily.results = [];
+      $d("daily-play").classList.remove("hidden");
+      $d("daily-result").classList.add("hidden");
+      $d("daily-tag").textContent = `Tagesquiz Nr. ${dailyNumber(daily.data.date)}`;
+      showDailyQuestion();
+    }
+
+    function renderDailyProgress() {
+      const total = daily.data.questions.length;
+      $d("daily-progress").innerHTML = Array.from({ length: total }, (_, i) => {
+        const cls = i < daily.results.length ? (daily.results[i] ? "ok" : "bad") : (i === daily.idx ? "now" : "");
+        return `<i class="${cls}"></i>`;
+      }).join("");
+    }
+
+    function showDailyQuestion() {
+      const q = daily.data.questions[daily.idx];
+      daily.answered = false;
+      renderDailyProgress();
+      $d("daily-category").textContent = `${q.category || "Nachrichten"} · Frage ${daily.idx + 1} von ${daily.data.questions.length}`;
+      $d("daily-question").textContent = q.question;
+      $d("daily-feedback").classList.add("hidden");
+      $d("daily-feedback").classList.remove("is-open");
+      $d("daily-timer-row").classList.remove("hidden");
+      const box = $d("daily-answers");
+      box.innerHTML = "";
+      q.answers.forEach((text, i) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "answer-row fade-in";
+        row.dataset.position = String(i + 1);
+        row.innerHTML = `<div class="letter">${LETTERS[i]}</div><div class="answer-text"></div><div class="answer-check"><span class="check-circle">✓</span></div>`;
+        row.querySelector(".answer-text").textContent = text;
+        row.addEventListener("click", () => answerDaily(i + 1));
+        box.appendChild(row);
+      });
+      startDailyTimer();
+    }
+
+    function startDailyTimer() {
+      clearInterval(daily.timer);
+      daily.timeLeft = DAILY_TIME;
+      const fill = $d("daily-timer-fill"), num = $d("daily-timer-num"), track = $d("daily-timer");
+      fill.classList.remove("is-urgent");
+      track.classList.remove("is-penalty");
+      fill.style.width = "100%";
+      num.textContent = String(DAILY_TIME);
+      daily.timer = setInterval(() => {
+        daily.timeLeft -= 1;
+        num.textContent = String(Math.max(0, daily.timeLeft));
+        fill.style.width = `${(Math.max(0, daily.timeLeft) / DAILY_TIME) * 100}%`;
+        track.classList.toggle("is-penalty", daily.timeLeft <= 5);
+        if (daily.timeLeft <= 5) fill.classList.add("is-urgent");
+        if (daily.timeLeft <= 0) { clearInterval(daily.timer); answerDaily(0); }
+      }, 1000);
+    }
+
+    function answerDaily(position) {
+      if (daily.answered) return;
+      daily.answered = true;
+      clearInterval(daily.timer);
+      const q = daily.data.questions[daily.idx];
+      const correct = position === q.correctPosition;
+      daily.results.push(correct);
+      playSound(correct ? "correct" : "wrong");
+
+      [...$d("daily-answers").children].forEach(row => {
+        row.disabled = true;
+        row.classList.add("locked");
+        const pos = Number(row.dataset.position);
+        if (pos === q.correctPosition) row.classList.add("correct-state");
+        else if (pos === position) row.classList.add("wrong-state");
+        else row.classList.add("is-dimmed");
+      });
+      $d("daily-timer-row").classList.add("hidden");
+      renderDailyProgress();
+
+      const fb = $d("daily-fb");
+      fb.classList.toggle("is-wrong", !correct);
+      $d("daily-fb-title").textContent = correct ? randomRichtigText(q.difficulty) : (position === 0 ? "Die Zeit ist abgelaufen!" : "Leider daneben.");
+      $d("daily-fb-sub").innerHTML = correct
+        ? `${daily.results.filter(Boolean).length} von ${daily.results.length} richtig`
+        : `Richtig war: <b>${escapeHtml(q.answers[q.correctPosition - 1])}</b>`;
+      const src = $d("daily-fb-source");
+      if (q.url) {
+        src.href = q.url;
+        src.textContent = `Mehr dazu${q.sourceName ? " bei " + q.sourceName : ""} ↗`;
+        src.classList.remove("hidden");
+      } else {
+        src.classList.add("hidden");
+      }
+      const last = daily.idx === daily.data.questions.length - 1;
+      $d("daily-next").textContent = last ? "Zum Ergebnis" : `Weiter mit Frage ${daily.idx + 2}`;
+      const panel = $d("daily-feedback");
+      panel.classList.remove("hidden");
+      panel.classList.add("is-open");
+      window.setTimeout(() => $d("daily-next").scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+    }
+
+    function nextDaily() {
+      if (daily.idx < daily.data.questions.length - 1) {
+        daily.idx += 1;
+        showDailyQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        saveDailyResult(daily.data.date, daily.results);
+        showDailyResult();
+        refreshDailyCard();
+      }
+    }
+
+    function dailyShareText() {
+      const ok = daily.results.filter(Boolean).length;
+      const rows = [];
+      for (let i = 0; i < daily.results.length; i += 5) {
+        rows.push(daily.results.slice(i, i + 5).map(r => (r ? "🟩" : "🟥")).join(""));
+      }
+      return `DeinQuiz Tagesquiz Nr. ${dailyNumber(daily.data.date)} – ${ok}/${daily.results.length} 🧠\n${rows.join("\n")}\nhttps://deinquiz.lol`;
+    }
+
+    function showDailyResult() {
+      clearInterval(daily.timer);
+      $d("daily-play").classList.add("hidden");
+      $d("daily-result").classList.remove("hidden");
+      const ok = daily.results.filter(Boolean).length;
+      $d("daily-result-tag").textContent = `Tagesquiz Nr. ${dailyNumber(daily.data.date)} · ${new Date(daily.data.date + "T12:00:00").toLocaleDateString("de-DE", { day: "numeric", month: "long" })}`;
+      $d("daily-result-title").textContent = `${ok} von ${daily.results.length} richtig`;
+      $d("daily-grid").innerHTML = daily.results.map(r => `<i class="${r ? "" : "bad"}"></i>`).join("");
+      $d("daily-share-preview").textContent = dailyShareText();
+      $d("daily-review").innerHTML = daily.data.questions.map((q, i) => `
+        <div class="daily-review-item ${daily.results[i] ? "" : "bad"}">${daily.results[i] ? "✅" : "❌"} ${escapeHtml(q.question)}<br>
+          Richtig: <b>${escapeHtml(q.answers[q.correctPosition - 1])}</b>${q.url ? ` · <a href="${escapeHtml(q.url)}" target="_blank" rel="noopener">Mehr dazu ↗</a>` : ""}
+        </div>`).join("");
+      updateDailyCountdown();
+    }
+
+    function updateDailyCountdown() {
+      const el = $d("daily-countdown");
+      if (!el) return;
+      // Neues Tagesquiz ab ca. 6 Uhr deutscher Zeit
+      const now = new Date();
+      const berlinNow = new Date(now.toLocaleString("en-US", { timeZone: "Europe/Berlin" }));
+      const next = new Date(berlinNow);
+      next.setHours(6, 0, 0, 0);
+      if (berlinNow >= next) next.setDate(next.getDate() + 1);
+      const diff = Math.max(0, next - berlinNow);
+      const h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000);
+      el.textContent = `Das nächste Tagesquiz kommt in ${h} Std. ${m} Min.`;
+    }
+
+    async function shareDaily() {
+      const text = dailyShareText();
+      if (navigator.share) {
+        try { await navigator.share({ title: "DeinQuiz Tagesquiz", text }); } catch (e) { /* abgebrochen */ }
+        return;
+      }
+      const btn = $d("daily-share");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Kopiert – jetzt einfügen!";
+      } catch (e) {
+        window.prompt("Ergebnis kopieren:", text);
+      }
+      window.setTimeout(() => { btn.textContent = "Ergebnis teilen"; }, 2000);
+    }
+
+    function leaveDaily() {
+      clearInterval(daily.timer);
+      showScreen("welcome");
+      refreshDailyCard();
+    }
+
+    $d("daily-card-btn").addEventListener("click", startDaily);
+    $d("daily-next").addEventListener("click", nextDaily);
+    $d("daily-share").addEventListener("click", shareDaily);
+    $d("daily-close").addEventListener("click", leaveDaily);
+    $d("daily-home").addEventListener("click", leaveDaily);
+    $d("daily-to-game").addEventListener("click", () => { clearInterval(daily.timer); state.gameMode = "classic"; startGame(); });
+    window.refreshDailyCard = refreshDailyCard;
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", refreshDailyCard);
+    } else {
+      refreshDailyCard();
     }
 
     applyProfileToInputs();
