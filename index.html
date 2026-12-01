@@ -2042,6 +2042,12 @@
       border-radius: 12px; padding: 12px; font: 500 16px/1.2 var(--font-body); color: var(--text-main);
     }
     .home-hint { margin: 8px 0 0; font-size: 13px; color: rgba(255,255,255,0.72); }
+    /* Ort zur eingetippten PLZ (aus plz.json) bzw. Hinweis auf eine unbekannte PLZ */
+    .plz-hint { margin: 6px 0 0; font-size: 13px; font-weight: 600; line-height: 1.3; }
+    .plz-hint:empty { display: none; }
+    .plz-hint.is-bad { color: var(--bad); }
+    .home-fields .plz-hint { color: rgba(255,255,255,0.9); }
+    .home-fields .plz-hint.is-bad { color: #ffb3a7; }
     .home-training {
       display: block; margin-top: 16px; padding: 4px 0; background: none; border: 0; cursor: pointer;
       font: 600 15px/1.3 var(--font-body); color: rgba(255,255,255,0.88); text-align: left;
@@ -2312,6 +2318,7 @@
               <div class="field">
                 <label for="plz">Postleitzahl</label>
                 <input id="plz" type="text" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" placeholder="z. B. 10115" autocomplete="postal-code" />
+                <p class="plz-hint" id="plz-hint" aria-live="polite"></p>
               </div>
             </div>
             <p class="home-hint">Kannst du auch nach der Runde eintragen. Wird in diesem Browser für die nächsten Runden gemerkt.</p>
@@ -2492,6 +2499,7 @@
             <input id="go-claim-name" type="text" maxlength="12" placeholder="Dein Name" autocomplete="nickname" aria-label="Name" />
             <input id="go-claim-plz" type="text" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" placeholder="PLZ" autocomplete="postal-code" aria-label="Postleitzahl" />
           </div>
+          <p class="plz-hint" id="go-claim-plz-hint" aria-live="polite"></p>
           <button class="go-claim-btn" id="go-claim-btn" type="submit">Eintragen</button>
           <p class="go-claim-error hidden" id="go-claim-error">Bitte gib eine 5-stellige Postleitzahl ein.</p>
         </form>
@@ -3036,6 +3044,8 @@
       goClaimPlz: document.getElementById("go-claim-plz"),
       goClaimBtn: document.getElementById("go-claim-btn"),
       goClaimError: document.getElementById("go-claim-error"),
+      goClaimPlzHint: document.getElementById("go-claim-plz-hint"),
+      plzHint: document.getElementById("plz-hint"),
       homeProfileSummary: document.getElementById("home-profile-summary")
     };
 
@@ -4480,19 +4490,67 @@
       loadRound();
     }
 
-    // Löst eine PLZ per kostenloser, CORS-freier API zu einem Ortsnamen auf und
-    // speichert ihn dauerhaft am Bezirks-Dokument. Läuft im Hintergrund (nicht
-    // awaited), damit ein langsamer/ausgefallener Dienst "Spiel starten" nie blockiert.
-    async function lookupAndSaveOrtsname(plz) {
-      try {
-        const res = await fetch(`https://api.zippopotam.us/de/${plz}`, { signal: AbortSignal.timeout(3000) });
-        if (!res.ok) return;
-        const data = await res.json();
-        const ort = data.places && data.places[0] && data.places[0]["place name"];
-        if (ort && typeof window.saveDistrictOrt === "function") {
-          window.saveDistrictOrt(plz, ort);
-        }
-      } catch (e) { /* silent – Ortsname bleibt dann einfach leer */ }
+    // Tabelle aller gültigen deutschen PLZ -> Ortsname (plz.json, aus den
+    // GeoNames-Postleitzahlen, CC BY 4.0). Wird erst geladen, wenn jemand eine PLZ
+    // eintippt oder eine Rangliste angezeigt wird. Schlägt das Laden fehl, gilt
+    // wie früher jede 5-stellige Zahl, damit niemand am Spielen gehindert wird.
+    let plzTablePromise = null;
+    function loadPlzTable() {
+      if (!plzTablePromise) {
+        plzTablePromise = fetch("plz.json")
+          .then(res => { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+          .catch(e => { console.warn("PLZ-Tabelle konnte nicht geladen werden:", e); plzTablePromise = null; return null; });
+      }
+      return plzTablePromise;
+    }
+
+    // ok: true = gültig (mit Ort), false = gibt es nicht, null = Tabelle nicht verfügbar.
+    async function checkPlz(plz) {
+      if (!/^\d{5}$/.test(plz || "")) return { ok: false, ort: "" };
+      const table = await loadPlzTable();
+      if (!table) return { ok: null, ort: "" };
+      return table[plz] ? { ok: true, ort: table[plz] } : { ok: false, ort: "" };
+    }
+
+    // Ranglisten-Zeilen: Ort immer aus der Tabelle, Einträge mit einer PLZ, die es
+    // nicht gibt (aus der Zeit vor der Prüfung), werden ausgeblendet.
+    async function withOrtFromTable(rows) {
+      const table = await loadPlzTable();
+      if (!table) return rows;
+      return rows
+        .filter(r => !/^\d{5}$/.test(r.plz || "") || table[r.plz])
+        .map(r => /^\d{5}$/.test(r.plz || "") ? { ...r, ort: table[r.plz] } : r);
+    }
+
+    async function refreshPlzHint(input, hint) {
+      if (!input || !hint) return;
+      const digits = input.value.replace(/\D/g, "").slice(0, 5);
+      if (digits !== input.value) input.value = digits;
+      hint.classList.remove("is-bad");
+      if (digits.length < 5) { hint.textContent = ""; return; }
+      const r = await checkPlz(digits);
+      if (input.value !== digits) return; // inzwischen weitergetippt
+      if (r.ok) {
+        hint.textContent = "📍 " + r.ort;
+      } else if (r.ok === false) {
+        hint.textContent = "Diese Postleitzahl gibt es nicht.";
+        hint.classList.add("is-bad");
+      } else {
+        hint.textContent = "";
+      }
+    }
+
+    function bindPlzHint(input, hint) {
+      if (!input || !hint) return;
+      input.addEventListener("focus", loadPlzTable, { once: true });
+      input.addEventListener("input", () => refreshPlzHint(input, hint));
+    }
+    bindPlzHint(els.plzInput, els.plzHint);
+    bindPlzHint(els.goClaimPlz, els.goClaimPlzHint);
+
+    // Ortsname dauerhaft am Bezirks-Dokument speichern (im Hintergrund).
+    function saveOrtsname(plz, ort) {
+      if (plz && ort && typeof window.saveDistrictOrt === "function") window.saveDistrictOrt(plz, ort);
     }
 
     async function startGame() {
@@ -4501,17 +4559,27 @@
 
       const rawPlz = els.plzInput.value.trim();
 
-      if (rawPlz && !/^\d{5}$/.test(rawPlz)) {
-        alert("Bitte gib eine gültige 5-stellige Postleitzahl ein, oder lass das Feld leer.");
-        els.plzInput.focus();
-        return;
+      let rawOrt = "";
+      if (rawPlz) {
+        const check = await checkPlz(rawPlz);
+        if (check.ok === false) {
+          const details = els.plzInput.closest("details");
+          if (details) details.open = true;
+          refreshPlzHint(els.plzInput, els.plzHint);
+          alert(/^\d{5}$/.test(rawPlz)
+            ? `Die Postleitzahl ${rawPlz} gibt es nicht. Bitte prüf sie oder lass das Feld leer.`
+            : "Bitte gib eine gültige 5-stellige Postleitzahl ein, oder lass das Feld leer.");
+          els.plzInput.focus();
+          return;
+        }
+        rawOrt = check.ort;
       }
 
       saveProfile(rawName, rawPlz);
 
       if (rawPlz) {
         state.plz = rawPlz;
-        lookupAndSaveOrtsname(state.plz); // im Hintergrund, blockiert den Spielstart nicht
+        saveOrtsname(state.plz, rawOrt); // im Hintergrund, blockiert den Spielstart nicht
       } else {
         // Keine PLZ angegeben: anonymer Schlüssel pro Session statt einer echten
         // PLZ. Kein 5-stelliges Zahlenformat, damit er nicht mit echten
@@ -4600,9 +4668,10 @@
       els.highscoreList.innerHTML = '<p class="hs-loading">Wird geladen…</p>';
 
       const isSolo = highscoreMode === "classic-solo";
-      const scores = isSolo
+      const rawScores = isSolo
         ? (typeof window.loadClassicSoloHighscores === "function" ? await window.loadClassicSoloHighscores() : [])
         : (typeof window.loadHighscores === "function" ? await window.loadHighscores(highscoreMode) : []);
+      const scores = await withOrtFromTable(rawScores);
 
       if (!scores.length) {
         els.highscoreList.innerHTML = '<p class="hs-loading">Noch keine Einträge.</p>';
@@ -4626,8 +4695,8 @@
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td class="hs-rank">${i + 1}</td>
-            <td>${s.username || "–"}</td>
-            <td>${/^\d{5}$/.test(s.plz) ? s.plz : "Geheim"}</td>
+            <td>${escapeHtml(s.username || "–")}</td>
+            <td>${/^\d{5}$/.test(s.plz) ? escapeHtml([s.plz, s.ort].filter(Boolean).join(" ")) : "Geheim"}</td>
             <td class="hs-score">${s.score}</td>`;
           tbody.appendChild(tr);
         });
@@ -4644,7 +4713,7 @@
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td class="hs-rank">${i + 1}</td>
-            <td>${[s.plz, s.ort].filter(Boolean).join(" ") || "Geheim"}</td>
+            <td>${escapeHtml([s.plz, s.ort].filter(Boolean).join(" ")) || "Geheim"}</td>
             <td class="hs-score">${s.score}</td>
             <td class="hs-score">${s.games}</td>
             <td class="hs-score">${s.average}</td>`;
@@ -4823,6 +4892,7 @@
       const p = loadProfile();
       if (els.usernameInput && !els.usernameInput.value) els.usernameInput.value = p.name;
       if (els.plzInput && !els.plzInput.value) els.plzInput.value = p.plz;
+      if (els.plzInput && els.plzInput.value) refreshPlzHint(els.plzInput, els.plzHint);
       updateProfileSummary();
     }
 
@@ -4883,6 +4953,7 @@
       const p = loadProfile();
       els.goClaimName.value = run.username && run.username !== "Anonym" ? run.username : p.name;
       els.goClaimPlz.value = "";
+      if (els.goClaimPlzHint) { els.goClaimPlzHint.textContent = ""; els.goClaimPlzHint.classList.remove("is-bad"); }
       els.goClaimError.classList.add("hidden");
       els.goClaimBtn.disabled = false;
       els.goClaimBtn.textContent = "Eintragen";
@@ -4903,11 +4974,14 @@
       if (!run) return;
       const name = els.goClaimName.value.trim().slice(0, 12);
       const plz = els.goClaimPlz.value.trim();
-      if (!isRealPlz(plz)) {
+      const check = await checkPlz(plz);
+      if (check.ok === false) {
+        els.goClaimError.textContent = isRealPlz(plz) ? `Die Postleitzahl ${plz} gibt es nicht.` : "Bitte gib eine 5-stellige Postleitzahl ein.";
         els.goClaimError.classList.remove("hidden");
         els.goClaimPlz.focus();
         return;
       }
+      if (state.pendingAnonSave !== run) return; // inzwischen anders gespeichert
       state.pendingAnonSave = null;
       els.goClaimError.classList.add("hidden");
       els.goClaimBtn.disabled = true;
@@ -4918,12 +4992,13 @@
       els.usernameInput.value = name;
       els.plzInput.value = plz;
       state.username = name || "Anonym";
-      lookupAndSaveOrtsname(plz);
+      saveOrtsname(plz, check.ort);
+      refreshPlzHint(els.plzInput, els.plzHint);
 
       const claimed = { ...run, plz, username: name || "Anonym" };
       await saveRunSnapshot(claimed);
       els.goClaim.classList.add("hidden");
-      showRanks(claimed, `✓ Eingetragen für ${escapeHtml(plz)}${name ? " als " + escapeHtml(name) : ""}. Wird für die nächsten Runden gemerkt.`);
+      showRanks(claimed, `✓ Eingetragen für ${escapeHtml([plz, check.ort].filter(Boolean).join(" "))}${name ? " als " + escapeHtml(name) : ""}. Wird für die nächsten Runden gemerkt.`);
     }
 
     async function showRanks(run, noteHtml) {
@@ -4940,7 +5015,8 @@
         lines.push(`<div class="go-rank-line"><span class="go-rank-icon">🏅</span><span>Platz <b>${solo.rank.toLocaleString("de-DE")}</b> von ${solo.total.toLocaleString("de-DE")} Runden in der Bestenliste</span></div>`);
       }
       if (district) {
-        const name = [run.plz, district.ort].filter(Boolean).join(" ");
+        const ort = (await checkPlz(run.plz)).ort || district.ort;
+        const name = [run.plz, ort].filter(Boolean).join(" ");
         lines.push(`<div class="go-rank-line"><span class="go-rank-icon">📍</span><span>${escapeHtml(name)} steht auf Platz <b>${district.rank.toLocaleString("de-DE")}</b> der Bezirks-Rangliste</span></div>`);
       }
       if (!lines.length) {
@@ -4956,7 +5032,7 @@
 
     async function loadHomeRanking() {
       if (typeof window.loadHighscores !== "function" || !els.homeRankList) return;
-      const rows = (await window.loadHighscores("classic")).filter(r => r.plz && r.score > 0).slice(0, 3);
+      const rows = (await withOrtFromTable(await window.loadHighscores("classic"))).filter(r => r.plz && r.score > 0).slice(0, 3);
       if (!rows.length) return;
       const max = rows[0].score || 1;
       els.homeRankList.innerHTML = rows.map((r, i) => `
