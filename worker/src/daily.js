@@ -33,7 +33,7 @@ const FEEDS = [
   { topic: "Technik", url: `${FEED_BASE}/headlines/section/topic/TECHNOLOGY?${FEED_PARAMS}`, take: 5 },
 ];
 
-const CATEGORIES = ["Politik", "Wirtschaft", "Sport", "Kultur & Unterhaltung", "Wissenschaft & Technik", "Gesellschaft", "Welt"];
+const CATEGORIES = ["Lokales", "Politik", "Wirtschaft", "Sport", "Kultur & Unterhaltung", "Wissenschaft & Technik", "Gesellschaft", "Welt"];
 
 /** Heutiges Datum in deutscher Zeit als YYYY-MM-DD. */
 export function berlinDate(d = new Date()) {
@@ -128,7 +128,15 @@ const QuestionSchema = z.object({
 });
 const OutputSchema = z.object({ questions: z.array(QuestionSchema) });
 
-const SYSTEM_PROMPT = `Du schreibst das tägliche Nachrichten-Quiz für „DeinQuiz“, ein kostenloses, verspieltes Wissensquiz im Browser. Aus einer Liste aktueller Schlagzeilen machst du Multiple-Choice-Fragen mit je drei Antworten, von denen genau eine richtig ist.
+const DEFAULT_BRAND = "„DeinQuiz“, ein kostenloses, verspieltes Wissensquiz im Browser";
+
+// Systemprompt; "brand" und "extraRules" erlauben eigene Varianten, z. B. für
+// das Tagesquiz einer Lokalzeitung.
+function systemPrompt(brand = DEFAULT_BRAND, extraRules = "") {
+  return SYSTEM_PROMPT_TEMPLATE.replace("{BRAND}", brand) + (extraRules ? `\n\nZusätzlich für dieses Quiz:\n${extraRules}` : "");
+}
+
+const SYSTEM_PROMPT_TEMPLATE = `Du schreibst das tägliche Nachrichten-Quiz für {BRAND}. Aus einer Liste aktueller Schlagzeilen machst du Multiple-Choice-Fragen mit je drei Antworten, von denen genau eine richtig ist.
 
 Faktentreue geht vor allem anderen. Die Fragen werden ohne menschliche Prüfung veröffentlicht, deshalb:
 - Frag nur nach Fakten, die in der jeweiligen Schlagzeile oder den zugehörigen Zusatz-Schlagzeilen ausdrücklich stehen. Ergänze nichts aus eigenem Wissen, was dort nicht steht, und rechne nichts hoch.
@@ -263,12 +271,8 @@ function selectMix(valid) {
   return valid.filter(q => picked.has(q)).map((q, i) => ({ ...q, id: q.id.replace(/-\d+$/, `-${i + 1}`) }));
 }
 
-export async function generateDaily(env, date = berlinDate()) {
-  const headlines = await fetchHeadlines();
-  if (headlines.length < 15) {
-    throw new Error(`Zu wenige Schlagzeilen (${headlines.length}). Feed-Fehler: ${headlines.errors.join(" | ") || "keine"}`);
-  }
-
+// Erzeugt und prüft Fragen aus einer Liste von Meldungen (ohne zu speichern).
+export async function generateQuestions(env, { date = berlinDate(), headlines, brand, extraRules } = {}) {
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
   const response = await client.beta.messages.parse({
     model: MODEL,
@@ -277,7 +281,7 @@ export async function generateDaily(env, date = berlinDate()) {
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
     output_config: { effort: "medium", format: betaZodOutputFormat(OutputSchema) },
-    system: SYSTEM_PROMPT,
+    system: systemPrompt(brand, extraRules),
     messages: [{ role: "user", content: buildUserMessage(date, headlines) }],
   });
 
@@ -291,7 +295,7 @@ export async function generateDaily(env, date = berlinDate()) {
     throw new Error(`Nur ${questions.length} gültige Fragen (verworfen: ${JSON.stringify(rejected)})`);
   }
 
-  const record = {
+  return {
     date,
     generatedAt: new Date().toISOString(),
     model: response.model,
@@ -300,6 +304,14 @@ export async function generateDaily(env, date = berlinDate()) {
     candidates,
     usage: { input: response.usage.input_tokens, output: response.usage.output_tokens },
   };
+}
+
+export async function generateDaily(env, date = berlinDate()) {
+  const headlines = await fetchHeadlines();
+  if (headlines.length < 15) {
+    throw new Error(`Zu wenige Schlagzeilen (${headlines.length}). Feed-Fehler: ${headlines.errors.join(" | ") || "keine"}`);
+  }
+  const record = await generateQuestions(env, { date, headlines });
   await env.QUESTIONS_KV.put(`daily:${date}`, JSON.stringify(record), { expirationTtl: 60 * 60 * 24 * 60 });
   return record;
 }
