@@ -28,7 +28,7 @@
     "description": "Kostenloses Online-Quiz mit tausenden Fragen aus vielen Kategorien."
   }
   </script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;0,700;1,700&family=Public+Sans:wght@400;500;600;700;800&display=swap">
   <style>
     :root {
       --bg: #F6F4EF;
@@ -1944,79 +1944,324 @@
         flex-direction: column;
       }
     }
+    /* ═══════════════════════════════════════════════════════════════════
+       REDESIGN STUFE 1 (Dezember 2026) – Startseite, Spiel-Kopfzeile,
+       Feedback-Leiste, Runde-vorbei-Karte. Baut auf dem bisherigen
+       NewSkin auf (Newsreader + Public Sans, Petrol) und überschreibt
+       gezielt; Vorlage: mockups/Redesign_Start_v1.html + Redesign_Spiel_v1.html
+       ═══════════════════════════════════════════════════════════════════ */
+    :root {
+      --bg: #F4F1EA;
+      --border: #E4DED1;
+      --text-main: #13212B;
+      --text-muted: #4C5763;
+      --sun: #F2B33D;
+      --sun-dark: #C98E1F;
+      --sun-soft: #FCEBC4;
+      --coral: #E4664A;
+      --mint: #DCEFEA;
+      --ok: #1E7A55;
+      --ok-soft: #E2F3EA;
+      --bad: #B3384A;
+      --bad-soft: #FBE7EA;
+    }
+
+    body { padding: 16px; }
+    .app { max-width: 1080px; margin: 12px auto 0; }
+
+    /* ── Marke ─────────────────────────────────────────────────────── */
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 12px; flex: none;
+      background: var(--primary); color: var(--sun);
+      display: grid; place-items: center;
+      font: 700 26px/1 var(--font-display);
+      transform: rotate(-6deg); box-shadow: 3px 3px 0 var(--sun);
+    }
+    .brand-mark-sm { width: 34px; height: 34px; border-radius: 10px; font-size: 21px; box-shadow: 2px 2px 0 var(--sun); }
+    .brand-word { margin: 0; font: 700 25px/1 var(--font-display); letter-spacing: -0.01em; color: var(--text-main); }
+    .brand-accent { color: var(--primary); }
+
+    /* ── Startseite ────────────────────────────────────────────────── */
+    .home { display: grid; gap: 18px; }
+    .home-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .home-pill {
+      font: 600 14px/1 var(--font-body); color: var(--text-main);
+      padding: 10px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff;
+    }
+    .home-hero {
+      background: var(--primary); color: #fff; border-radius: 28px;
+      padding: 26px 22px 22px; position: relative; overflow: hidden;
+    }
+    .home-hero::after {
+      content: "?"; position: absolute; right: 14px; bottom: -64px; pointer-events: none;
+      font: 700 230px/1 var(--font-display); color: rgba(255,255,255,0.06); transform: rotate(12deg);
+    }
+    .home-hero > * { position: relative; z-index: 1; }
+    .home-eyebrow {
+      display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; background: rgba(255,255,255,0.12);
+      padding: 7px 12px; border-radius: 999px; font: 600 13px/1 var(--font-body);
+    }
+    .home-dot { width: 8px; height: 8px; border-radius: 50%; background: #7CE0B5; box-shadow: 0 0 0 4px rgba(124,224,181,0.25); }
+    .home-title {
+      margin: 16px 0 12px; max-width: 12ch;
+      font: 700 clamp(38px, 9vw, 64px)/1.03 var(--font-display); letter-spacing: -0.02em;
+    }
+    .home-title em { font-style: italic; color: var(--sun); }
+    .home-lead { margin: 0; font-size: 17px; line-height: 1.45; color: rgba(255,255,255,0.86); max-width: 34ch; }
+    .home-cta {
+      margin-top: 22px; width: 100%; max-width: 440px; border: 0; cursor: pointer;
+      background: var(--sun); color: var(--text-main); border-radius: 18px;
+      padding: 18px 18px 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font: 800 21px/1 var(--font-body); text-align: left;
+      box-shadow: 0 6px 0 var(--sun-dark);
+    }
+    .home-cta:hover { transform: translateY(-1px); }
+    .home-cta:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--sun-dark); }
+    .home-cta small { display: block; font: 500 13px/1.25 var(--font-body); margin-top: 6px; color: #5A4310; }
+    .home-cta-arrow {
+      width: 46px; height: 46px; border-radius: 50%; flex: none; background: var(--text-main); color: var(--sun);
+      display: grid; place-items: center; font-size: 22px;
+    }
+    .home-loading { margin-top: 10px; font-size: 14px; color: rgba(255,255,255,0.85); }
+
+    .home-details { margin-top: 16px; max-width: 440px; }
+    .home-details summary {
+      cursor: pointer; list-style: none; font: 600 15px/1.3 var(--font-body); color: #fff;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .home-details summary::-webkit-details-marker { display: none; }
+    .home-details summary::before { content: "＋"; font-weight: 700; color: var(--sun); }
+    .home-details[open] summary::before { content: "－"; }
+    .home-details summary span { opacity: 0.7; font-weight: 500; }
+    .home-fields { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; margin-top: 12px; }
+    .home-fields .field { margin: 0; }
+    .home-fields label { color: rgba(255,255,255,0.8); }
+    .home-fields input {
+      width: 100%; border: 1.5px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.96);
+      border-radius: 12px; padding: 12px; font: 500 16px/1.2 var(--font-body); color: var(--text-main);
+    }
+    .home-hint { margin: 8px 0 0; font-size: 13px; color: rgba(255,255,255,0.72); }
+    .home-training {
+      display: block; margin-top: 16px; padding: 4px 0; background: none; border: 0; cursor: pointer;
+      font: 600 15px/1.3 var(--font-body); color: rgba(255,255,255,0.88); text-align: left;
+    }
+    .home-training:hover { color: #fff; transform: none; }
+
+    .home-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 28px; padding: 20px;
+      box-shadow: 0 10px 30px rgba(19,33,43,0.08);
+    }
+    .home-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .home-card h3 { margin: 0; font: 700 22px/1.15 var(--font-display); }
+    .home-more { background: none; border: 0; padding: 0; cursor: pointer; font: 600 14px/1 var(--font-body); color: var(--primary); white-space: nowrap; }
+    .home-more:hover { transform: none; text-decoration: underline; }
+    .home-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .home-rank li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px; }
+    .home-rank-pos { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font: 800 15px/1 var(--font-body); background: var(--bg); }
+    .home-rank li:nth-child(1) .home-rank-pos { background: var(--sun); }
+    .home-rank li:nth-child(2) .home-rank-pos { background: #E3E6EA; }
+    .home-rank li:nth-child(3) .home-rank-pos { background: #F1D6C4; }
+    .home-rank-ort { display: block; min-width: 0; }
+    .home-rank-ort b { display: block; font: 700 15px/1.2 var(--font-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .home-rank-bar { display: block; height: 6px; border-radius: 9px; background: var(--bg); margin-top: 6px; overflow: hidden; }
+    .home-rank-bar i { display: block; height: 100%; border-radius: 9px; background: var(--primary); }
+    .home-rank-val { font: 800 16px/1 var(--font-body); color: var(--primary); text-align: right; }
+    .home-rank-val small { display: block; font: 500 11px/1.2 var(--font-body); color: var(--text-muted); margin-top: 3px; }
+    .home-rank-cta { margin-top: 16px; padding: 14px 16px; border-radius: 18px; background: var(--mint); font: 500 15px/1.4 var(--font-body); }
+
+    .home-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; font-size: 13px; color: var(--text-muted); padding: 4px 0 12px; }
+    .home-foot a { color: inherit; text-decoration: none; }
+    .home-foot a:hover { text-decoration: underline; }
+    .home-foot .home-b2b { color: var(--primary); font-weight: 700; }
+
+    @media (min-width: 900px) {
+      .app { margin-top: 28px; }
+      .home { grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: start; }
+      .home-head, .home-foot { grid-column: 1 / -1; }
+      .home-hero { padding: 46px 44px; min-height: 480px; display: flex; flex-direction: column; justify-content: center; }
+      .home-title { font-size: 68px; }
+      .home-lead { font-size: 19px; }
+    }
+
+    /* Highscore/Edit behalten ihre Karte, aber im neuen Look */
+    .welcome-card { border-radius: 28px; }
+    .welcome-card h1 { font-family: var(--font-display); }
+
+    /* ── Spiel: Karte, Kopfzeile, Timer ────────────────────────────── */
+    .quiz-screen { padding: 22px 24px 24px; border-radius: 28px; }
+    .topbar { gap: 12px; margin-bottom: 16px; }
+    .tb-info-row { justify-content: flex-start; gap: 10px; }
+    .quiz-info-chips { gap: 8px; }
+    .quiz-info-chip {
+      font: 700 13px/1 var(--font-body); padding: 9px 12px; border-radius: 999px;
+      background: #fff; border: 1.5px solid var(--border); color: var(--text-main);
+    }
+    .quiz-info-chip-level, .quiz-info-chip-level.level-1, .quiz-info-chip-level.level-2, .quiz-info-chip-level.level-3 {
+      background: #fff; border-color: var(--border); color: var(--text-main);
+    }
+    .quiz-info-chip-level::before {
+      content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      margin-right: 6px; vertical-align: 1px; background: #3DAA6D;
+    }
+    .quiz-info-chip-level.level-2::before { background: #F09A2E; }
+    .quiz-info-chip-level.level-3::before { background: #D9443A; }
+    .tb-brain { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: 800 18px/1 var(--font-body); color: var(--primary); font-variant-numeric: tabular-nums; }
+    .tb-brain-icon { font-size: 18px; }
+    .tb-mute { width: 38px; height: 38px; font-size: 15px; border-width: 1.5px; background: #fff; }
+
+    .tb-timer-row { gap: 10px; }
+    .timer-bar-track { height: 10px; border: 0; background: #E2DCCD; }
+    .tb-timer-num { min-width: 38px; text-align: right; padding: 0; margin: 0; font: 800 15px/1 var(--font-body); color: var(--text-main); font-variant-numeric: tabular-nums; }
+    .tb-timer-sek { margin-left: 2px; padding: 0; font-size: 13px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+    #ui-timer.is-penalty + .tb-timer-num { color: var(--bad); }
+
+    .question-box { background: transparent; border: 0; padding: 4px 2px 0; margin-bottom: 18px; text-align: left; }
+    .quiz-info-category {
+      background: none; border: 0; padding: 0; margin: 0 0 10px; text-align: left;
+      font: 700 12px/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary);
+    }
+    .question-text { font-size: 27px; line-height: 1.24; letter-spacing: -0.01em; }
+
+    /* ── Antworten ─────────────────────────────────────────────────── */
+    .answer-row { border-radius: 18px; min-height: 62px; background: #fff; align-items: center; }
+    .answer-row .letter {
+      width: 36px; min-width: 36px; height: 36px; margin-left: 14px; border-radius: 10px;
+      background: var(--bg); font-size: 15px; font-weight: 800; letter-spacing: 0;
+    }
+    .answer-row .answer-text { font-size: 18px; font-weight: 600; padding: 15px 16px 15px 14px; background: transparent; }
+    .answer-row.correct-state, .answer-row.correct-state .answer-text { background: var(--ok-soft); }
+    .answer-row.correct-state { border-color: var(--ok); box-shadow: none; }
+    .answer-row.correct-state .letter { background: var(--ok); }
+    .answer-row.wrong-state, .answer-row.wrong-state .answer-text { background: var(--bad-soft); }
+    .answer-row.wrong-state { border-color: var(--bad); box-shadow: none; }
+    .answer-row.wrong-state .letter { background: var(--bad); }
+    .answer-row.clicked-state .answer-text { background: transparent; }
+    .answer-row.is-dimmed { opacity: 0.4; animation: none; }
+    .answer-row.correct-state .answer-check { background: transparent; width: 48px; }
+
+    /* ── Feedback-Leiste nach der Antwort ─────────────────────────── */
+    .below-panel { margin-top: 18px; gap: 14px; }
+    .below-panel.is-open {
+      align-items: stretch; text-align: left; position: relative;
+      background: #fff; border: 1px solid var(--border); border-radius: 24px;
+      padding: 18px 18px 20px; box-shadow: 0 -6px 26px rgba(19,33,43,0.07);
+    }
+    #result-points.fb { font-size: inherit; font-weight: inherit; line-height: inherit; color: inherit; }
+    .fb-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .fb-title { font: 700 24px/1.15 var(--font-display); color: var(--ok); min-height: 1.15em; }
+    .fb.is-wrong .fb-title { color: var(--bad); }
+    .fb-plus {
+      flex: none; font: 800 20px/1 var(--font-body); color: var(--primary);
+      background: var(--sun-soft); padding: 9px 12px; border-radius: 12px; white-space: nowrap;
+      animation: resultPopUp 0.4s ease-out both 0.2s;
+    }
+    .fb-sub { margin: 10px 0 0; font: 500 15px/1.4 var(--font-body); color: var(--text-muted); }
+    .fb-sub b { color: var(--text-main); font-variant-numeric: tabular-nums; }
+    .below-panel .joker-award { align-self: center; }
+    .below-panel .continue-btn, .below-panel #continue-btn {
+      width: 100%; min-width: 0; border-radius: 18px; padding: 18px; font: 800 17px/1.2 var(--font-body);
+      background: var(--primary); color: #fff; box-shadow: 0 5px 0 var(--primary-dark); animation: none;
+    }
+    .below-panel #continue-btn { text-transform: none; letter-spacing: 0; }
+    .below-panel #continue-btn.is-disabled, .below-panel #continue-btn:disabled {
+      background: var(--primary); color: #fff; opacity: 0.55; filter: none; box-shadow: 0 5px 0 var(--primary-dark);
+    }
+
+    /* ── Runde vorbei ─────────────────────────────────────────────── */
+    .quiz-screen.is-game-over .topbar { display: none; }
+    .go-card { background: transparent; border: 0; border-radius: 0; overflow: visible; margin: 0; display: grid; gap: 14px; }
+    .go-head { text-align: center; padding-top: 6px; }
+    .go-kicker { font: 700 12px/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+    .go-title { margin: 8px 0 0; font: 700 36px/1.05 var(--font-display); color: var(--text-main); }
+    .go-score-card { background: var(--primary); color: #fff; border-radius: 24px; padding: 22px 20px; text-align: center; }
+    .go-score-num { font: 700 68px/1 var(--font-display); color: var(--sun); font-variant-numeric: tabular-nums; }
+    .go-score-unit { font: 600 15px/1.2 var(--font-body); opacity: 0.88; margin-top: 6px; }
+    .go-record { display: inline-block; margin-top: 12px; background: rgba(255,255,255,0.14); padding: 7px 12px; border-radius: 999px; font: 700 13px/1 var(--font-body); }
+    .go-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; }
+    .go-stat { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 8px; gap: 4px; }
+    .go-stat + .go-stat { border-left: 1px solid var(--border); }
+    .go-stat b { font: 800 24px/1 var(--font-body); color: var(--text-main); }
+    .go-stat span { font-size: 13px; color: var(--text-muted); }
+    .go-reveal { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; font-size: 15px; line-height: 1.4; }
+    .go-reveal b { color: var(--ok); }
+    .go-btns { padding: 4px 0 0; display: grid; gap: 10px; }
+    .go-btn { width: 100%; border-radius: 18px; padding: 17px; font: 800 17px/1.2 var(--font-body); }
+    .go-btn-primary { background: var(--sun); color: var(--text-main); box-shadow: 0 5px 0 var(--sun-dark); }
+    .go-btn-outline { background: transparent; color: var(--text-main); border: 2px solid var(--text-main); }
+    .go-links { display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--text-muted); padding-top: 4px; }
+    .go-link { background: none; border: 0; padding: 6px; cursor: pointer; font: 600 15px/1 var(--font-body); color: var(--primary); }
+    .go-link:hover { transform: none; text-decoration: underline; }
+
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .quiz-screen { padding: 16px 16px 18px; }
+      .question-text { font-size: 23px; }
+      .answer-row .answer-text { font-size: 17px; }
+      .fb-title { font-size: 21px; }
+      .tb-mute { width: 34px; height: 34px; }
+      .home-fields { grid-template-columns: 1fr; }
+      .answer-row { padding: 0; min-height: 58px; }
+      .answer-row .answer-text { padding: 13px 14px 13px 12px; }
+    }
+
   </style>
 </head>
 <body>
   <div class="app">
     <section id="screen-welcome" class="screen">
-      <div class="welcome-card">
-        <div class="logo-row">
-          <img src="GFX/dein-quiz-logo.png" alt="" width="72" height="72" />
-          <h1><span class="lw-d">D</span><span class="lw-e">E</span><span class="lw-i">I</span><span class="lw-n">N</span> <span class="lw-q"><span id="quiz-title-q" style="cursor:default;">Q</span></span><span class="lw-u">U</span><span class="lw-i2">I</span><span class="lw-z">Z</span></h1>
-        </div>
-
-        <div class="welcome-rule"></div>
-
-        <div class="mode-select" id="mode-select">
-          <button type="button" class="mode-card hidden" id="mode-card-new" data-mode="new">
-            <div class="mode-card-text">
-              <span class="mode-card-title">Neues Spielprinzip</span>
-              <ul class="mode-card-desc"><li>Antworten selbst aufdecken</li><li>Tempo-Bonus, steigende Schwierigkeit</li></ul>
-            </div>
-            <span class="mode-card-radio"></span>
-          </button>
-          <button type="button" class="mode-card is-selected" id="mode-card-classic" data-mode="classic">
-            <span class="mode-card-icon mode-card-icon-competition">
-              <svg width="28" height="28" viewBox="0 0 64 64" fill="#A8741A" aria-hidden="true"><path d="M33 58C6 52 6 22 24 6" fill="none" stroke="#A8741A" stroke-width="1.6" stroke-linecap="round"></path><path transform="translate(23.8 54.5) rotate(-190)" d="M0 0Q6.2 -3.8 12.5 0Q6.2 3.8 0 0Z"></path><path transform="translate(23.8 54.5) rotate(-110)" d="M0 0Q6.2 -3.8 12.5 0Q6.2 3.8 0 0Z"></path><path transform="translate(17.7 49.6) rotate(-172)" d="M0 0Q5.8 -3.4 11.5 0Q5.8 3.4 0 0Z"></path><path transform="translate(17.7 49.6) rotate(-92)" d="M0 0Q5.8 -3.4 11.5 0Q5.8 3.4 0 0Z"></path><path transform="translate(13.7 43.4) rotate(-154)" d="M0 0Q5.2 -3.1 10.5 0Q5.2 3.1 0 0Z"></path><path transform="translate(13.7 43.4) rotate(-74)" d="M0 0Q5.2 -3.1 10.5 0Q5.2 3.1 0 0Z"></path><path transform="translate(11.7 36.4) rotate(-138)" d="M0 0Q4.8 -2.9 9.5 0Q4.8 2.9 0 0Z"></path><path transform="translate(11.7 36.4) rotate(-58)" d="M0 0Q4.8 -2.9 9.5 0Q4.8 2.9 0 0Z"></path><path transform="translate(11.7 28.9) rotate(-123)" d="M0 0Q4.2 -2.5 8.5 0Q4.2 2.5 0 0Z"></path><path transform="translate(11.7 28.9) rotate(-43)" d="M0 0Q4.2 -2.5 8.5 0Q4.2 2.5 0 0Z"></path><path transform="translate(13.5 21.3) rotate(-110)" d="M0 0Q3.8 -2.2 7.5 0Q3.8 2.2 0 0Z"></path><path transform="translate(13.5 21.3) rotate(-30)" d="M0 0Q3.8 -2.2 7.5 0Q3.8 2.2 0 0Z"></path><path transform="translate(17.1 14.0) rotate(-97)" d="M0 0Q3.2 -1.9 6.5 0Q3.2 1.9 0 0Z"></path><path transform="translate(17.1 14.0) rotate(-17)" d="M0 0Q3.2 -1.9 6.5 0Q3.2 1.9 0 0Z"></path><path transform="translate(22.9 7.0) rotate(-44)" d="M0 0Q3.8 -2.3 7.5 0Q3.8 2.3 0 0Z"></path><g transform="matrix(-1 0 0 1 64 0)"><path d="M33 58C6 52 6 22 24 6" fill="none" stroke="#A8741A" stroke-width="1.6" stroke-linecap="round"></path><path transform="translate(23.8 54.5) rotate(-190)" d="M0 0Q6.2 -3.8 12.5 0Q6.2 3.8 0 0Z"></path><path transform="translate(23.8 54.5) rotate(-110)" d="M0 0Q6.2 -3.8 12.5 0Q6.2 3.8 0 0Z"></path><path transform="translate(17.7 49.6) rotate(-172)" d="M0 0Q5.8 -3.4 11.5 0Q5.8 3.4 0 0Z"></path><path transform="translate(17.7 49.6) rotate(-92)" d="M0 0Q5.8 -3.4 11.5 0Q5.8 3.4 0 0Z"></path><path transform="translate(13.7 43.4) rotate(-154)" d="M0 0Q5.2 -3.1 10.5 0Q5.2 3.1 0 0Z"></path><path transform="translate(13.7 43.4) rotate(-74)" d="M0 0Q5.2 -3.1 10.5 0Q5.2 3.1 0 0Z"></path><path transform="translate(11.7 36.4) rotate(-138)" d="M0 0Q4.8 -2.9 9.5 0Q4.8 2.9 0 0Z"></path><path transform="translate(11.7 36.4) rotate(-58)" d="M0 0Q4.8 -2.9 9.5 0Q4.8 2.9 0 0Z"></path><path transform="translate(11.7 28.9) rotate(-123)" d="M0 0Q4.2 -2.5 8.5 0Q4.2 2.5 0 0Z"></path><path transform="translate(11.7 28.9) rotate(-43)" d="M0 0Q4.2 -2.5 8.5 0Q4.2 2.5 0 0Z"></path><path transform="translate(13.5 21.3) rotate(-110)" d="M0 0Q3.8 -2.2 7.5 0Q3.8 2.2 0 0Z"></path><path transform="translate(13.5 21.3) rotate(-30)" d="M0 0Q3.8 -2.2 7.5 0Q3.8 2.2 0 0Z"></path><path transform="translate(17.1 14.0) rotate(-97)" d="M0 0Q3.2 -1.9 6.5 0Q3.2 1.9 0 0Z"></path><path transform="translate(17.1 14.0) rotate(-17)" d="M0 0Q3.2 -1.9 6.5 0Q3.2 1.9 0 0Z"></path><path transform="translate(22.9 7.0) rotate(-44)" d="M0 0Q3.8 -2.3 7.5 0Q3.8 2.3 0 0Z"></path></g></svg>
-            </span>
-            <div class="mode-card-text">
-              <span class="mode-card-title">Wettkampf</span>
-              <ul class="mode-card-desc"><li>Sammle Gehirnzellen für Dich</li><li>Und Punkte für Deinen Bezirk</li></ul>
-            </div>
-            <span class="mode-card-radio"></span>
-          </button>
-          <button type="button" class="mode-card" id="mode-card-classic-ki" data-mode="classic-ki">
-            <span class="mode-card-icon mode-card-icon-training">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F4E8C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>
-            </span>
-            <div class="mode-card-text">
-              <span class="mode-card-title">TRAINING</span>
-              <ul class="mode-card-desc"><li>Alleine im Trainingslager</li><li>Ganz diskret</li></ul>
-            </div>
-            <span class="mode-card-radio"></span>
-          </button>
-        </div>
-
-        <button id="start-btn" class="btn-primary btn-start-wide" type="button">
-          Spiel starten
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-        </button>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="username">Name</label>
-            <input id="username" type="text" maxlength="12" placeholder="Max. 12 Zeichen" autocomplete="off" />
-            <p class="hint">Optional – ohne Namen erscheinst du als "Anonym" in der Highscore.</p>
+      <div class="home">
+        <header class="home-head">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">?</span>
+            <h1 class="brand-word">Dein<span class="brand-accent"><span id="quiz-title-q" style="cursor:default;">Q</span>uiz</span></h1>
           </div>
+          <button id="highscore-btn" class="home-pill" type="button">🏆 Rangliste</button>
+        </header>
 
-          <div class="field">
-            <label for="plz">Postleitzahl</label>
-            <input id="plz" type="text" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" placeholder="10115" autocomplete="postal-code" />
-            <p class="hint">Optional – ohne PLZ erscheinst du als "Geheim" in der Bezirks-Rangliste.</p>
+        <section class="home-hero">
+          <span class="home-eyebrow"><span class="home-dot"></span>Kostenlos · ohne Anmeldung</span>
+          <h2 class="home-title">Wie schlau ist <em>dein Bezirk?</em></h2>
+          <p class="home-lead">Beantworte Fragen, sammle Gehirnzellen – für dich und für deine Postleitzahl.</p>
+
+          <button id="start-btn" class="home-cta" type="button">
+            <span>Jetzt spielen<small>Wettkampf · eine falsche Antwort beendet die Runde</small></span>
+            <span class="home-cta-arrow" aria-hidden="true">→</span>
+          </button>
+          <div id="loading-hint" class="home-loading hidden">Fragen werden geladen…</div>
+
+          <details class="home-details">
+            <summary>Name &amp; PLZ für die Rangliste <span>(optional)</span></summary>
+            <div class="home-fields">
+              <div class="field">
+                <label for="username">Name</label>
+                <input id="username" type="text" maxlength="12" placeholder="Max. 12 Zeichen" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="plz">Postleitzahl</label>
+                <input id="plz" type="text" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" placeholder="z. B. 10115" autocomplete="postal-code" />
+              </div>
+            </div>
+            <p class="home-hint">Ohne Name erscheinst du als „Anonym“, ohne PLZ als „Geheim“.</p>
+          </details>
+
+          <button id="training-btn" class="home-training" type="button">Erst mal üben? <u>Training ohne Wertung</u></button>
+        </section>
+
+        <section class="home-card hidden" id="home-ranking">
+          <div class="home-card-head">
+            <h3>Bezirks-Rangliste</h3>
+            <button type="button" class="home-more" id="home-ranking-more">Alle ansehen →</button>
           </div>
-        </div>
+          <ol class="home-rank" id="home-rank-list"></ol>
+          <div class="home-rank-cta">📍 Dein Bezirk ist noch nicht dabei? <b>Gib deine PLZ ein und spiel für ihn.</b></div>
+        </section>
 
-        <div id="loading-hint" class="hint hidden">Fragen werden geladen…</div>
-
-        <div class="button-row">
-          <button id="highscore-btn" class="btn-link">Highscore</button>
-        </div>
-
-        <div class="legal-footer">
+        <footer class="home-foot">
           <a href="impressum.html">Impressum</a>
-          <span class="legal-sep">·</span>
           <a href="datenschutz.html">Datenschutz</a>
-        </div>
+          <a class="home-b2b" href="mailto:support@deinquiz.lol?subject=DeinQuiz%20f%C3%BCr%20Unternehmen">DeinQuiz für Unternehmen →</a>
+        </footer>
       </div>
     </section>
 
@@ -2058,17 +2303,16 @@
     <section id="screen-quiz" class="screen quiz-screen hidden">
       <div class="topbar">
         <div class="tb-info-row">
-          <div class="quiz-info-logo">
-            <img src="GFX/dein-quiz-logo.png" alt="" width="40" height="40" class="quiz-info-logo-icon" />
-            <span class="quiz-info-logo-text"><span class="lw-d">D</span><span class="lw-e">E</span><span class="lw-i">I</span><span class="lw-n">N</span> <span class="lw-q">Q</span><span class="lw-u">U</span><span class="lw-i2">I</span><span class="lw-z">Z</span></span>
-          </div>
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">?</span>
           <div class="quiz-info-chips">
             <span class="quiz-info-chip" id="ui-question-chip">Frage 1</span>
             <span class="quiz-info-chip quiz-info-chip-level" id="ui-level-chip">leicht</span>
           </div>
+          <span class="tb-brain" id="ui-brain" title="Gehirnzellen"><span class="tb-brain-icon" id="ui-brain-icon" aria-hidden="true">🧠</span><b id="ui-brain-num">0</b></span>
+          <button id="mute-btn" class="tb-mute" type="button" aria-label="Sound aus">
+            <span id="mute-icon">🔊</span>
+          </button>
         </div>
-
-        <div class="quiz-info-category" id="ui-category">Allgemeinwissen</div>
 
         <div class="tb-player hidden">
           <div class="tb-avatar" id="ui-avatar">?</div>
@@ -2096,17 +2340,13 @@
         <div class="tb-timer-row" id="tb-timer-row">
           <div class="timer-bar-track" id="ui-timer">
             <div class="timer-bar-fill" id="ui-timer-fill"></div>
-            <span class="tb-timer-num" id="ui-timer-num">0</span>
-            <span class="tb-timer-sek">Sek</span>
           </div>
-
-          <button id="mute-btn" class="tb-mute" type="button" aria-label="Sound aus">
-            <span id="mute-icon">🔊</span>
-          </button>
+          <span class="tb-timer-num"><span id="ui-timer-num">0</span><span class="tb-timer-sek">s</span></span>
         </div>
       </div>
 
-<div class="question-box">
+      <div class="question-box">
+        <div class="quiz-info-category" id="ui-category">Allgemeinwissen</div>
         <div id="question-text" class="question-text">Quizfrage</div>
       </div>
 
@@ -2147,39 +2387,33 @@
       </div>
 
       <div id="game-over-card" class="go-card hidden">
-        <div class="go-card-top">
-          <div class="go-tag">Game Over</div>
-          <p class="go-player" id="go-player-name">–</p>
-          <p class="go-sub" id="go-questions-played">0 Fragen gespielt</p>
+        <div class="go-head">
+          <div class="go-kicker" id="go-kicker">Runde vorbei</div>
+          <h2 class="go-title" id="go-title">Gute Runde!</h2>
+        </div>
+        <div class="go-score-card">
+          <div class="go-score-num" id="go-solo-score">0</div>
+          <div class="go-score-unit" id="go-score-label">Gehirnzellen gesammelt</div>
+          <div class="go-record hidden" id="go-record">🏆 Neuer persönlicher Rekord</div>
         </div>
         <div class="go-stats">
-          <div class="go-stat" id="go-score-stat">
-            <span class="go-stat-n gold" id="go-score">0</span>
-            <span class="go-stat-l" id="go-score-label">Punkte</span>
-          </div>
-          <div class="go-stat">
-            <span class="go-stat-n" id="go-questions">0</span>
-            <span class="go-stat-l">Fragen</span>
-          </div>
-          <div class="go-stat">
-            <span class="go-stat-n" id="go-correct">0</span>
-            <span class="go-stat-l">Richtig</span>
-          </div>
-          <div class="go-stat hidden" id="go-solo-score-stat">
-            <span class="go-stat-n gold" id="go-solo-score">0</span>
-            <span class="go-stat-l">Neue Gehirnzellen</span>
-          </div>
+          <div class="go-stat"><b id="go-correct">0</b><span>richtig</span></div>
+          <div class="go-stat"><b id="go-questions">0</b><span>Fragen gespielt</span></div>
         </div>
+        <div class="go-reveal hidden" id="go-reveal">Richtig war: <b id="go-reveal-answer"></b></div>
         <div class="go-btns">
-          <button id="go-hs-btn" class="go-btn go-btn-secondary">Highscore</button>
-          <button id="go-menu-btn" class="go-btn go-btn-secondary">Hauptmenü</button>
-          <button id="go-share-btn" class="go-btn go-btn-secondary go-btn-wide">Zeig es deinen Freunden</button>
+          <button id="go-restart-btn" class="go-btn go-btn-primary" type="button">Nochmal spielen</button>
+          <button id="go-share-btn" class="go-btn go-btn-outline" type="button">Ergebnis teilen</button>
           <div id="share-menu" class="share-menu hidden">
             <a id="share-whatsapp" class="share-menu-item" target="_blank" rel="noopener">WhatsApp</a>
             <a id="share-facebook" class="share-menu-item" target="_blank" rel="noopener">Facebook</a>
             <button type="button" id="share-copy" class="share-menu-item">Link kopieren</button>
           </div>
-          <button id="go-restart-btn" class="go-btn go-btn-primary">Nochmal spielen</button>
+          <div class="go-links">
+            <button id="go-hs-btn" class="go-link" type="button">Rangliste</button>
+            <span aria-hidden="true">·</span>
+            <button id="go-menu-btn" class="go-link" type="button">Startseite</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2593,13 +2827,8 @@
       editStatus: document.getElementById("edit-status"),
       editExitBtn: document.getElementById("edit-exit-btn"),
       goCard: document.getElementById("game-over-card"),
-      goPlayerName: document.getElementById("go-player-name"),
-      goQuestionsPlayed: document.getElementById("go-questions-played"),
-      goScoreStat: document.getElementById("go-score-stat"),
-      goScore: document.getElementById("go-score"),
       goQuestions: document.getElementById("go-questions"),
       goCorrect: document.getElementById("go-correct"),
-      goSoloScoreStat: document.getElementById("go-solo-score-stat"),
       goSoloScore: document.getElementById("go-solo-score"),
       goHsBtn: document.getElementById("go-hs-btn"),
       goShareBtn: document.getElementById("go-share-btn"),
@@ -2610,7 +2839,20 @@
       shareFacebook: document.getElementById("share-facebook"),
       shareCopy: document.getElementById("share-copy"),
       questionBox: document.querySelector(".question-box"),
-      belowPanel: document.querySelector(".below-panel")
+      belowPanel: document.querySelector(".below-panel"),
+      quizScreen: document.getElementById("screen-quiz"),
+      uiBrain: document.getElementById("ui-brain"),
+      uiBrainNum: document.getElementById("ui-brain-num"),
+      uiBrainIcon: document.getElementById("ui-brain-icon"),
+      trainingBtn: document.getElementById("training-btn"),
+      homeRanking: document.getElementById("home-ranking"),
+      homeRankList: document.getElementById("home-rank-list"),
+      homeRankingMore: document.getElementById("home-ranking-more"),
+      goKicker: document.getElementById("go-kicker"),
+      goTitle: document.getElementById("go-title"),
+      goRecord: document.getElementById("go-record"),
+      goReveal: document.getElementById("go-reveal"),
+      goRevealAnswer: document.getElementById("go-reveal-answer")
     };
 
     // ── Sound-Effekte ────────────────────────────────────────────────────
@@ -2711,6 +2953,7 @@
       state.hardCorrectCount = 0;
       state.classicSoloScore = 0;
       state.lastClassicSoloPoints = 0;
+      state.lastCorrectAnswerText = "";
       resetQuizUi();
     }
 
@@ -2718,6 +2961,7 @@
       clearInterval(state.timerId);
       clearGameOverMode();
       restoreBelowPanelStructure();
+      els.belowPanel.classList.remove("is-open");
       state.fiftyAnimating = false;
       state.roundAnswered = false;
       state.pendingGameOver = false;
@@ -3344,6 +3588,7 @@
       }
 
       els.uiScore.textContent = `${state.totalScore} in Folge`;
+      updateBrainDisplay();
       els.questionText.textContent = question.question;
       els.questionText.classList.remove("fade-in");
       void els.questionText.offsetWidth;
@@ -3481,6 +3726,84 @@
       return "";
     }
 
+    // ── Redesign Stufe 1: Hilfsfunktionen ───────────────────────────────
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    // Gehirnzellen (Wettkampf) bzw. Serie (Training) oben rechts in der Kopfzeile.
+    function updateBrainDisplay(value) {
+      if (!els.uiBrainNum) return;
+      const isCompetition = state.gameMode === "classic";
+      if (els.uiBrainIcon) els.uiBrainIcon.textContent = isCompetition ? "🧠" : "🔥";
+      if (els.uiBrain) els.uiBrain.title = isCompetition ? "Gehirnzellen" : "Richtig in Folge";
+      const v = value != null ? value : (isCompetition ? state.classicSoloScore : state.totalScore);
+      els.uiBrainNum.textContent = String(v);
+    }
+
+    // Zählt eine Zahl animiert von "from" nach "to" (linear).
+    function countFromTo(el, from, to, duration = 900, delay = 0) {
+      if (!el) return;
+      el.textContent = String(from);
+      if (from === to) return;
+      const token = state.flowToken;
+      window.setTimeout(() => {
+        const start = performance.now();
+        function tick(now) {
+          if (token !== state.flowToken && el.id !== "go-solo-score") return;
+          const p = Math.min((now - start) / duration, 1);
+          el.textContent = String(Math.round(from + (to - from) * p));
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }, delay);
+    }
+
+    // Richtige Antwort an ihrer Stelle grün markieren (Buchstabe bleibt
+    // erhalten), übrige Optionen treten zurück.
+    function markCorrectAnswerInPlace() {
+      const correctPos = state.currentQuestion.correctPosition;
+      let found = false;
+      [...els.answers.children].forEach(row => {
+        if (Number(row.dataset.position) === correctPos) {
+          row.classList.add("correct-state");
+          found = true;
+        } else if (!row.classList.contains("wrong-state")) {
+          row.classList.add("is-dimmed");
+        }
+      });
+      if (!found) {
+        const newRow = createAnswerRow(correctPos - 1, state.currentQuestion.answers[correctPos - 1]);
+        newRow.disabled = true;
+        newRow.classList.add("locked", "correct-state");
+        els.answers.appendChild(newRow);
+      }
+    }
+
+    function gameOverTitle(correct) {
+      if (correct >= 10) return "Beeindruckend!";
+      if (correct >= 6) return "Starke Runde!";
+      if (correct >= 3) return "Gute Runde!";
+      if (correct >= 1) return "Guter Anfang!";
+      return "Knapp daneben!";
+    }
+
+    // Persönlicher Bestwert pro Modus, nur lokal im Browser. Gibt true zurück,
+    // wenn ein bestehender Rekord übertroffen wurde (die allererste Runde zählt
+    // nicht als "neuer Rekord").
+    function updatePersonalBest(key, score) {
+      if (!score || score <= 0) return false;
+      try {
+        const storageKey = `deinquiz_best_${key}`;
+        const prev = Number(localStorage.getItem(storageKey) || 0);
+        if (score > prev) {
+          localStorage.setItem(storageKey, String(score));
+          return prev > 0;
+        }
+      } catch (e) { /* localStorage nicht verfügbar - dann eben ohne Rekord-Hinweis */ }
+      return false;
+    }
+
     function classicHandleCorrect() {
       state.totalScore += 1;
       state.correctStreak += 1;
@@ -3533,57 +3856,27 @@
 
       if (els.uiScore) els.uiScore.textContent = `${state.totalScore} in Folge`;
 
-      const correctText = state.currentQuestion.answers[state.currentQuestion.correctPosition - 1];
+      // Antworten bleiben stehen und behalten ihren Buchstaben (C bleibt C):
+      // die richtige wird grün, die übrigen treten zurück.
+      markCorrectAnswerInPlace();
 
-      els.answers.innerHTML = "";
-      const correctRow = createAnswerRow(0, correctText);
-      correctRow.disabled = true;
-      correctRow.classList.add("locked", "correct-state");
-      correctRow.dataset.position = "1";
-      els.answers.appendChild(correctRow);
-
-      const richtigText = randomRichtigText(state.currentQuestion.difficulty);
-
-      // Punkte-Kreis zeigt den Score dieser Frage im Modus "Competition"
-      // (klassisch ohne KI-Fragen); "Training" kennt keine Punkte, dort
-      // zeigt der Kreis stattdessen die aktuelle Serie.
       const isCompetition = state.gameMode === "classic";
-      const badgeTarget = isCompetition ? state.lastClassicSoloPoints : state.totalScore;
-      const badgeLabel = isCompetition ? "Gehirnzellen" : "Serie";
-      const badgeEffectClass = soloScoreEffectClass(badgeTarget);
+      const richtigText = randomRichtigText(state.currentQuestion.difficulty);
+      const newTotal = isCompetition ? state.classicSoloScore : state.totalScore;
+      const previousTotal = isCompetition ? state.classicSoloScore - state.lastClassicSoloPoints : state.totalScore - 1;
+      const plusChip = isCompetition ? `+${state.lastClassicSoloPoints} 🧠` : `🔥 ${state.totalScore}`;
+      const streakText = state.totalScore === 1 ? "1 Frage richtig" : `${state.totalScore} Fragen richtig in Folge`;
+      const subLine = isCompetition
+        ? `${streakText} · Gesamt <b id="fb-total">${previousTotal}</b> 🧠`
+        : `${streakText} · Training ohne Wertung`;
 
-      // Frage-Nr./Niveau stehen schon oben in der Topbar, deshalb hier nicht
-      // noch einmal als eigene Badge-Zeile. "Fragen richtig" bleibt
-      // zunächst versteckt: Phase 1 zeigt Frage-Badge/Kreis/Label
-      // nebeneinander, ruhig stehend (kein Herüberrutschen mehr - siehe
-      // Nutzer-Feedback), Kreis zählt über 3s hoch. Nach 2,5s Standzeit
-      // (Phase 2, nur Competition) wechselt die Badge zu "Gesamt:", der
-      // Kreis wächst während er auf die Gesamtpunktzahl hochzählt. Erst
-      // danach erscheint "X Fragen richtig", zentriert darunter.
+      // Feedback-Leiste unter den Antworten (statt Punkte-Kreis/Schwarm).
       els.resultPoints.innerHTML = `
-        <hr class="result-divider" />
         <div class="result-confetti-layer" id="result-confetti"></div>
-        <div class="result-headline"><span class="result-feedback-text" id="result-richtig-headline"></span></div>
-        <div class="result-lower-wrap" id="result-lower-wrap">
-          <div class="gehirnzellen-swarm" id="gz-swarm"></div>
-          <div class="result-score-row" id="result-score-row">
-            <div class="result-frage-badge quiz-info-chip" id="result-frage-badge">Frage ${state.round}</div>
-            <div class="points-wrap" id="result-points-wrap">
-              <div class="points-badge ${badgeEffectClass}">
-                <span class="points-num" id="result-points-num">0</span>
-              </div>
-            </div>
-            <div class="result-side-label" id="result-side-label">${badgeLabel}</div>
-          </div>
-          <div class="result-stat-row hidden" id="result-stat-row">
-            <span class="result-stat-check">&#10003;</span>
-            <span class="result-stat-num">${state.totalScore}</span>
-            <span>Fragen richtig!</span>
-          </div>
-        </div>
-      `;
-      els.resultPoints.classList.remove("hidden");
-      els.resultPoints.classList.add("fade-in");
+        <div class="fb-row"><span class="fb-title" id="result-richtig-headline"></span><span class="fb-plus">${plusChip}</span></div>
+        <p class="fb-sub">${subLine}</p>`;
+      els.resultPoints.className = "result-points fb fade-in";
+      els.belowPanel.classList.add("is-open");
       typewriterReveal(document.getElementById("result-richtig-headline"), richtigText);
       spawnResultConfetti(document.getElementById("result-confetti"));
 
@@ -3591,98 +3884,25 @@
       els.resultInfo.classList.add("hidden");
 
       const token = state.flowToken;
-
-      // Kein Hochzählen für den Punktwert dieser Frage - der steht sofort
-      // fest (nur das Gesamt-Hochzählen in Phase 2 bleibt animiert). 150ms
-      // Verzögerung, damit die Zahl im selben Moment erscheint wie der
-      // Kreis seine eigene Pop-in-Animation abschließt.
-      window.setTimeout(() => {
-        if (token !== state.flowToken) return;
-        const numEl = document.getElementById("result-points-num");
-        if (numEl) numEl.textContent = String(badgeTarget);
-      }, 150);
-
-      // Der "Weiter"-Button bleibt komplett unsichtbar, bis "X Fragen
-      // richtig" erscheint - erst dann fadet er ein (kurze Disabled-Phase
-      // danach als Schutz vor Versehentlich-Wegklicken).
-      const revealStatRow = () => {
-        if (token !== state.flowToken) return;
-        const statRow = document.getElementById("result-stat-row");
-        if (statRow) {
-          statRow.classList.remove("hidden");
-          statRow.classList.add("fade-in");
-        }
-        showContinueDisabledThenEnable(false, 500);
-      };
-
-      const POPIN_DELAY_MS = 150;
-      const STAND_ZEIT_MS = 2000;
-
       if (isCompetition) {
-        window.setTimeout(() => {
-          if (token !== state.flowToken) return;
-          const frageBadge = document.getElementById("result-frage-badge");
-          const pointsWrap = document.getElementById("result-points-wrap");
-          const totalChanged = state.classicSoloScore !== badgeTarget;
-
-          if (frageBadge) {
-            frageBadge.style.opacity = "0";
-            window.setTimeout(() => {
-              if (token !== state.flowToken) return;
-              frageBadge.textContent = "Gesamt:";
-              frageBadge.style.opacity = "1";
-            }, 250);
-          }
-
-          if (totalChanged && pointsWrap) {
-            // Die Eingangs-Animation (resultPopUp, fill-mode forwards) hält
-            // sonst weiter ihren eigenen opacity/transform-Endwert und
-            // überschreibt jeden inline gesetzten transform - beim Kappen
-            // deshalb beides explizit auf den Endzustand zurücksetzen, bevor
-            // die Wachstums-Transition (mit Reflow dazwischen) startet.
-            pointsWrap.style.animation = "none";
-            pointsWrap.style.opacity = "1";
-            pointsWrap.style.transition = "none";
-            pointsWrap.style.transform = "scale(1)";
-            void pointsWrap.offsetWidth;
-            pointsWrap.style.transition = "transform 2s ease-out";
-            pointsWrap.style.transform = "scale(1.4)";
-            animateResultCount(document.getElementById("result-points-num"), state.classicSoloScore, 2000, 0);
-
-            // scale() wächst symmetrisch vom Zentrum - der Kreis frisst sich
-            // dadurch auf beiden Seiten gleichermaßen in Headline-Abstand
-            // (unten) und Stat-Zeilen-Abstand (oben) hinein. GROWTH_PX gleicht
-            // genau das aus (halbe Differenz aus End- und Startdurchmesser:
-            // (84px * 1.4 - 84px) / 2), damit der Abstand zum Kreisrand über
-            // die ganze Wachstumsanimation sichtbar konstant bleibt statt
-            // sich zusehends zuzuziehen.
-            const GROWTH_PX = 17;
-            const headlineEl = document.querySelector(".result-headline");
-            const statRowEl = document.getElementById("result-stat-row");
-            if (headlineEl) headlineEl.style.marginBottom = `${30 + GROWTH_PX}px`;
-            if (statRowEl) statRowEl.style.marginTop = `${24 + GROWTH_PX}px`;
-
-            // Gehirnzellen-Schwarm: ein Partikel pro Gesamtpunkt, faded ein,
-            // sobald die Gesamtpunktzahl zu erscheinen beginnt (Referenz:
-            // gehirnzellen_schwarm_282.html).
-            spawnGehirnzellenSwarm(document.getElementById("gz-swarm"), state.classicSoloScore);
-          }
-
-          window.setTimeout(revealStatRow, 2000);
-        }, POPIN_DELAY_MS + STAND_ZEIT_MS);
+        countFromTo(document.getElementById("fb-total"), previousTotal, newTotal, 900, 500);
+        countFromTo(els.uiBrainNum, previousTotal, newTotal, 900, 500);
       } else {
-        window.setTimeout(revealStatRow, POPIN_DELAY_MS + STAND_ZEIT_MS);
+        updateBrainDisplay();
       }
 
+      // Weiter-Button nach kurzer Pause (Schutz vor versehentlichem Wegklicken).
+      window.setTimeout(() => {
+        if (token !== state.flowToken) return;
+        showContinueDisabledThenEnable(false, 400);
+      }, 900);
+
       // Schwierigkeit der nächsten Frage einmalig vorausberechnen und cachen,
-      // damit der "Weiter"-Button-Text und die tatsächlich geladene Frage
-      // (pickQuestion() verwendet denselben gecachten Wert) übereinstimmen.
+      // damit Button-Text und tatsächlich geladene Frage übereinstimmen.
       const nextDifficulty = getNextDifficulty();
       state.nextDifficultyPreview = nextDifficulty;
       const nextNiveau = DIFFICULTY_KEY_FOR_VARIANTEN[nextDifficulty] || "leicht";
-      els.continueBtn.textContent = `Weiter mit Frage ${state.round + 1} (${nextNiveau})`;
-      // Button-Reveal passiert jetzt in revealStatRow() oben, nicht mehr an
-      // einen festen Timer gekoppelt.
+      els.continueBtn.textContent = `Weiter mit Frage ${state.round + 1} · ${nextNiveau}`;
     }
 
     function nextRoundClassic() {
@@ -3753,6 +3973,9 @@
       els.continueBtn.classList.add("is-disabled");
       els.continueBtn.disabled = true;
       els.continueBtn.classList.add("fade-in");
+      window.setTimeout(() => {
+        els.continueBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 60);
 
       window.setTimeout(() => {
         if (showTotalLater) {
@@ -3769,6 +3992,7 @@
       els.questionBox.classList.remove("hidden");
       els.answers.classList.remove("hidden");
       els.belowPanel.classList.remove("hidden");
+      if (els.quizScreen) els.quizScreen.classList.remove("is-game-over");
     }
 
     // ── Edit Mode ─────────────────────────────────────────────────────────
@@ -3797,7 +4021,12 @@
     async function showEditMode() {
       const username = els.usernameInput.value.trim();
       const plz = els.plzInput.value.trim();
-      if (!username || !plz) { els.usernameInput.focus(); return; }
+      if (!username || !plz) {
+        const details = els.usernameInput.closest("details");
+        if (details) details.open = true;
+        els.usernameInput.focus();
+        return;
+      }
 
       showScreen("edit");
       editState.currentIndex = 0;
@@ -3898,43 +4127,40 @@
     // ── /Edit Mode ────────────────────────────────────────────────────────
 
     function renderGameOverSummary() {
-      // Hide question area, show card
       els.questionBox.classList.add("hidden");
       els.answers.classList.add("hidden");
       els.belowPanel.classList.add("hidden");
       if (els.shareMenu) els.shareMenu.classList.add("hidden");
+      if (els.quizScreen) els.quizScreen.classList.add("is-game-over");
 
-      els.goPlayerName.textContent = state.username || "–";
-      els.goQuestionsPlayed.textContent = `${state.questionsPlayed} Frage${state.questionsPlayed !== 1 ? "n" : ""} gespielt`;
-      els.goScore.textContent = String(state.totalScore);
+      const isCompetition = state.gameMode === "classic";
+      const correct = state.correctAnswers;
+      const mainScore = isCompetition ? state.classicSoloScore : correct;
+
+      els.goKicker.textContent = state.username && state.username !== "Anonym"
+        ? `Runde vorbei, ${state.username}`
+        : "Runde vorbei";
+      els.goTitle.textContent = gameOverTitle(correct);
+      els.goScoreLabel.textContent = isCompetition
+        ? "Gehirnzellen gesammelt"
+        : (mainScore === 1 ? "Frage richtig in Folge" : "Fragen richtig in Folge");
+      countFromTo(els.goSoloScore, 0, mainScore, 900, 250);
+      els.goCorrect.textContent = String(correct);
       els.goQuestions.textContent = String(state.questionsPlayed);
-      els.goCorrect.textContent = String(state.correctAnswers);
-      if (els.goScoreLabel) {
-        els.goScoreLabel.textContent = isClassicMode() ? "Serie" : "Punkte";
-      }
-      // In den Klassisch-Modi zählt "Serie" (totalScore) immer 1:1 mit
-      // "Richtig" (correctAnswers) hoch (siehe classicHandleCorrect()) und
-      // ist damit ein reines Duplikat – dort ausgeblendet. Im Modus
-      // "Neues Spielprinzip" ist "Punkte" (variable Formel-Punkte) davon
-      // unabhängig und bleibt sichtbar.
-      if (els.goScoreStat) {
-        els.goScoreStat.classList.toggle("hidden", isClassicMode());
-      }
 
-      // Gesamtpunktzahl der Spielrunde nach dem neuen Score-System
-      // (Schwierigkeitsgrad × Restsekunden / 2 pro Frage) – nur im
-      // Klassisch-Modus ohne KI-Fragen sichtbar.
-      if (els.goSoloScoreStat && els.goSoloScore) {
-        if (state.gameMode === "classic") {
-          els.goSoloScore.textContent = String(state.classicSoloScore);
-          els.goSoloScoreStat.classList.remove("hidden");
-        } else {
-          els.goSoloScoreStat.classList.add("hidden");
-        }
+      const isRecord = updatePersonalBest(isCompetition ? "competition" : "training", mainScore);
+      els.goRecord.classList.toggle("hidden", !isRecord);
+
+      if (state.lastCorrectAnswerText) {
+        els.goRevealAnswer.textContent = state.lastCorrectAnswerText;
+        els.goReveal.classList.remove("hidden");
+      } else {
+        els.goReveal.classList.add("hidden");
       }
 
       els.goCard.classList.remove("hidden");
       els.goCard.classList.add("fade-in");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function restoreBelowPanelStructure() {
@@ -3970,6 +4196,9 @@
           newRow.dataset.position = String(correctPos);
           els.answers.appendChild(newRow);
         }
+        [...els.answers.children].forEach(r => {
+          if (!r.classList.contains("correct-state") && !r.classList.contains("wrong-state")) r.classList.add("is-dimmed");
+        });
 
         // Kurze Pause, damit die korrekte Antwort noch wahrgenommen wird –
         // danach einen zufälligen "Falsch"-Text zeigen und auf den nächsten
@@ -3979,13 +4208,16 @@
           stopTimer();
           state.questionsPlayed += 1;
 
-          const falschText = randomFalschText(state.currentQuestion.difficulty);
-          els.resultPoints.innerHTML = `<span class="result-feedback-text">${falschText}</span>`;
-          els.resultPoints.classList.remove("hidden");
-          els.resultPoints.classList.add("fade-in");
+          const falschText = position === 0 ? "Die Zeit ist abgelaufen!" : randomFalschText(state.currentQuestion.difficulty);
+          const correctAnswerText = state.currentQuestion.answers[state.currentQuestion.correctPosition - 1];
+          state.lastCorrectAnswerText = correctAnswerText;
+          els.resultPoints.innerHTML = `<div class="fb-row"><span class="fb-title">${escapeHtml(falschText)}</span></div><p class="fb-sub">Richtig war: <b>${escapeHtml(correctAnswerText)}</b></p>`;
+          els.resultPoints.className = "result-points fb is-wrong fade-in";
+          els.belowPanel.classList.add("is-open");
+          els.continueBtn.textContent = "Zur Auswertung";
 
           state.pendingGameOver = true;
-          showContinueDisabledThenEnable(false);
+          showContinueDisabledThenEnable(false, 1200);
         }, 1200);
       }, 1000);
     }
@@ -4239,10 +4471,14 @@
       els.highscoreList.appendChild(table);
     }
 
-    if (els.startBtn) els.startBtn.addEventListener("click", startGame);
-    if (els.usernameInput) els.usernameInput.addEventListener("keydown", event => {
-      if (event.key === "Enter") startGame();
+    if (els.startBtn) els.startBtn.addEventListener("click", () => { state.gameMode = "classic"; startGame(); });
+    if (els.trainingBtn) els.trainingBtn.addEventListener("click", () => { state.gameMode = "classic-ki"; startGame(); });
+    [els.usernameInput, els.plzInput].forEach(input => {
+      if (input) input.addEventListener("keydown", event => {
+        if (event.key === "Enter") { state.gameMode = "classic"; startGame(); }
+      });
     });
+    if (els.homeRankingMore) els.homeRankingMore.addEventListener("click", () => showHighscores("classic"));
 
     if (els.highscoreBtn) els.highscoreBtn.addEventListener("click", () => showHighscores("classic-solo"));
     if (els.backBtn) els.backBtn.addEventListener("click", () => showScreen("welcome"));
@@ -4300,7 +4536,15 @@
       showScreen("welcome");
     });
     if (els.goShareBtn && els.shareMenu) {
-      const SHARE_TEXT = "Schau dir dieses Trivia-Quiz an!";
+      const shareText = () => {
+        if (state.gameMode === "classic" && state.classicSoloScore > 0) {
+          return `Ich habe bei DeinQuiz ${state.classicSoloScore} Gehirnzellen gesammelt (${state.correctAnswers} richtig in Folge). Schaffst du mehr?`;
+        }
+        if (state.correctAnswers > 0) {
+          return `Ich habe bei DeinQuiz ${state.correctAnswers} Fragen in Folge richtig beantwortet. Schaffst du mehr?`;
+        }
+        return "Wie schlau ist dein Bezirk? Spiel DeinQuiz!";
+      };
       const shareUrl = () => window.location.origin + window.location.pathname;
 
       els.goShareBtn.addEventListener("click", async () => {
@@ -4308,13 +4552,13 @@
         // Mobile Browser: natives Share-Sheet (listet dort installierte Apps wie
         // WhatsApp, Signal, Instagram etc. automatisch auf).
         if (navigator.share) {
-          try { await navigator.share({ title: "Das Quiz", text: SHARE_TEXT, url }); }
+          try { await navigator.share({ title: "DeinQuiz", text: shareText(), url }); }
           catch (e) { /* Nutzer hat abgebrochen oder Fehler – ignorieren */ }
           return;
         }
         // Kein natives Share-Sheet (z.B. Firefox Desktop) -> eigenes Mini-Menü mit
         // den Plattformen, die einen direkten Web-Share-Link unterstützen.
-        els.shareWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT + " " + url)}`;
+        els.shareWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(shareText() + " " + url)}`;
         els.shareFacebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
         els.shareMenu.classList.toggle("hidden");
       });
@@ -4357,6 +4601,28 @@
     els.editExitBtn.addEventListener("click", () => showScreen("welcome"));
 
     document.getElementById("quiz-title-q").addEventListener("click", showEditMode);
+
+    // Top 3 der Bezirks-Rangliste (Wettkampf) auf der Startseite. Die
+    // Firestore-Funktionen kommen aus dem Module-Script und stehen erst
+    // nach DOMContentLoaded sicher bereit.
+    async function loadHomeRanking() {
+      if (typeof window.loadHighscores !== "function" || !els.homeRankList) return;
+      const rows = (await window.loadHighscores("classic")).filter(r => r.plz && r.score > 0).slice(0, 3);
+      if (!rows.length) return;
+      const max = rows[0].score || 1;
+      els.homeRankList.innerHTML = rows.map((r, i) => `
+        <li>
+          <span class="home-rank-pos">${i + 1}</span>
+          <span class="home-rank-ort"><b>${escapeHtml([r.plz, r.ort].filter(Boolean).join(" "))}</b><span class="home-rank-bar"><i style="width:${Math.max(8, Math.round((r.score / max) * 100))}%"></i></span></span>
+          <span class="home-rank-val">${r.score.toLocaleString("de-DE")}<small>richtige Antworten</small></span>
+        </li>`).join("");
+      els.homeRanking.classList.remove("hidden");
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", loadHomeRanking);
+    } else {
+      loadHomeRanking();
+    }
 
     loadQuestionsFromAPI();
   </script>
