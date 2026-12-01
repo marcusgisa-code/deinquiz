@@ -1,4 +1,5 @@
-// Tagesquiz: holt jeden Morgen die Top-Meldungen aus Google News, lässt Claude
+// Tagesquiz: holt jeden Morgen die Top-Meldungen (tagesschau-API, dazu Google
+// News, sofern es aus Cloudflare erreichbar ist), lässt Claude
 // daraus 10 Quizfragen erzeugen, prüft sie und legt sie in KV unter
 // "daily:YYYY-MM-DD" ab. Der API-Schlüssel liegt als Cloudflare-Secret
 // ANTHROPIC_API_KEY im Worker.
@@ -13,8 +14,17 @@ const CANDIDATES = 15; // mehr anfordern, damit nach der Prüfung (u. a. Beleg-C
 
 const FEED_BASE = "https://news.google.com/rss";
 const FEED_PARAMS = "hl=de&gl=DE&ceid=DE:de";
-// Top-Meldungen (nach Wichtigkeit sortiert) plus einige Rubriken für Abwechslung.
+const TS_BASE = "https://www.tagesschau.de/api2u";
+// Reihenfolge = Wichtigkeit: zuerst die tagesschau-Startseite, dann Rubriken.
+// Google News blockiert Anfragen aus Cloudflare-Rechenzentren teilweise – dann
+// fallen diese Feeds einfach weg.
 const FEEDS = [
+  { topic: "Top", type: "tagesschau", url: `${TS_BASE}/homepage/`, take: 12 },
+  { topic: "Inland", type: "tagesschau", url: `${TS_BASE}/news/?ressort=inland`, take: 6 },
+  { topic: "Ausland", type: "tagesschau", url: `${TS_BASE}/news/?ressort=ausland`, take: 6 },
+  { topic: "Wirtschaft", type: "tagesschau", url: `${TS_BASE}/news/?ressort=wirtschaft`, take: 6 },
+  { topic: "Sport", type: "tagesschau", url: `${TS_BASE}/news/?ressort=sport`, take: 8 },
+  { topic: "Wissenschaft", type: "tagesschau", url: `${TS_BASE}/news/?ressort=wissen`, take: 6 },
   { topic: "Top", url: `${FEED_BASE}?${FEED_PARAMS}`, take: 30 },
   { topic: "Wirtschaft", url: `${FEED_BASE}/headlines/section/topic/BUSINESS?${FEED_PARAMS}`, take: 6 },
   { topic: "Sport", url: `${FEED_BASE}/headlines/section/topic/SPORTS?${FEED_PARAMS}`, take: 10 },
@@ -63,16 +73,35 @@ function parseRss(xml) {
   return items;
 }
 
+// tagesschau-API: Dachzeile + Titel als Schlagzeile, erster Satz als Kontext.
+function parseTagesschau(data) {
+  return (Array.isArray(data?.news) ? data.news : [])
+    .filter(n => n && n.type === "story" && n.title && !n.breakingNews)
+    .map(n => ({
+      title: n.topline ? `${n.topline}: ${n.title}` : n.title,
+      source: "tagesschau.de",
+      link: n.shareURL || n.detailsweb || "",
+      pubDate: n.date || "",
+      related: n.firstSentence ? [String(n.firstSentence).trim()] : [],
+    }));
+}
+
 export async function fetchHeadlines() {
   const seen = new Set();
   const out = [];
+  const errors = [];
   const results = await Promise.allSettled(FEEDS.map(async f => {
-    const res = await fetch(f.url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; DeinQuiz-Tagesquiz)" } });
-    if (!res.ok) throw new Error(`${f.topic}: HTTP ${res.status}`);
-    return { feed: f, items: parseRss(await res.text()).slice(0, f.take) };
+    const res = await fetch(f.url, {
+      redirect: "follow",
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; DeinQuiz-Tagesquiz; +https://deinquiz.lol)", "Accept-Language": "de-DE,de;q=0.9" },
+    });
+    if (!res.ok) throw new Error(`${f.type || "google"} ${f.topic}: HTTP ${res.status}`);
+    const items = f.type === "tagesschau" ? parseTagesschau(await res.json()) : parseRss(await res.text());
+    if (!items.length) throw new Error(`${f.type || "google"} ${f.topic}: keine Meldungen (Antwort ${res.url})`);
+    return { feed: f, items: items.slice(0, f.take) };
   }));
   for (const r of results) {
-    if (r.status !== "fulfilled") { console.warn("Feed fehlgeschlagen:", r.reason?.message); continue; }
+    if (r.status !== "fulfilled") { errors.push(r.reason?.message || String(r.reason)); continue; }
     for (const it of r.value.items) {
       const key = it.title.toLowerCase();
       if (!it.title || seen.has(key)) continue;
@@ -80,6 +109,8 @@ export async function fetchHeadlines() {
       out.push({ ...it, topic: r.value.feed.topic });
     }
   }
+  if (errors.length) console.warn("Feeds fehlgeschlagen:", errors.join(" | "));
+  out.errors = errors;
   return out;
 }
 
@@ -234,7 +265,9 @@ function selectMix(valid) {
 
 export async function generateDaily(env, date = berlinDate()) {
   const headlines = await fetchHeadlines();
-  if (headlines.length < 15) throw new Error(`Zu wenige Schlagzeilen (${headlines.length})`);
+  if (headlines.length < 15) {
+    throw new Error(`Zu wenige Schlagzeilen (${headlines.length}). Feed-Fehler: ${headlines.errors.join(" | ") || "keine"}`);
+  }
 
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
   const response = await client.beta.messages.parse({
