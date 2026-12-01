@@ -2185,6 +2185,31 @@
     .go-stat span { font-size: 13px; color: var(--text-muted); }
     .go-reveal { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; font-size: 15px; line-height: 1.4; }
     .go-reveal b { color: var(--ok); }
+
+    /* Stufe 2: Platzierung + Eintragen nach der Runde */
+    .go-rank { display: grid; gap: 8px; }
+    .go-rank-line {
+      display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 14px; font: 500 15px/1.35 var(--font-body);
+    }
+    .go-rank-line .go-rank-icon { font-size: 20px; flex: none; }
+    .go-rank-line b { color: var(--primary); }
+    .go-rank-loading { color: var(--text-muted); font-size: 14px; text-align: center; }
+    .go-claim { background: var(--mint); border-radius: 18px; padding: 16px; }
+    .go-claim-title { margin: 0 0 4px; font: 700 17px/1.3 var(--font-body); }
+    .go-claim-sub { margin: 0 0 12px; font-size: 14px; line-height: 1.4; color: var(--text-muted); }
+    .go-claim-fields { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+    .go-claim-fields input {
+      width: 100%; border: 1.5px solid #B9D8D0; border-radius: 12px; padding: 12px;
+      font: 500 16px/1.2 var(--font-body); background: #fff; color: var(--text-main);
+    }
+    .go-claim-btn {
+      margin-top: 10px; width: 100%; border-radius: 14px; padding: 14px; cursor: pointer;
+      font: 800 16px/1.2 var(--font-body); background: var(--primary); color: #fff; box-shadow: 0 4px 0 var(--primary-dark);
+    }
+    .go-claim-error { margin: 8px 0 0; font-size: 14px; color: var(--bad); font-weight: 600; }
+    .go-claim-done { font: 600 15px/1.4 var(--font-body); color: var(--ok); }
+    .home-details summary b { color: var(--sun); }
     .go-btns { padding: 4px 0 0; display: grid; gap: 10px; }
     .go-btn { width: 100%; border-radius: 18px; padding: 17px; font: 800 17px/1.2 var(--font-body); }
     .go-btn-primary { background: var(--sun); color: var(--text-main); box-shadow: 0 5px 0 var(--sun-dark); }
@@ -2231,7 +2256,7 @@
           <div id="loading-hint" class="home-loading hidden">Fragen werden geladen…</div>
 
           <details class="home-details">
-            <summary>Name &amp; PLZ für die Rangliste <span>(optional)</span></summary>
+            <summary id="home-profile-summary">Name &amp; PLZ für die Rangliste <span>(optional)</span></summary>
             <div class="home-fields">
               <div class="field">
                 <label for="username">Name</label>
@@ -2242,7 +2267,7 @@
                 <input id="plz" type="text" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" placeholder="z. B. 10115" autocomplete="postal-code" />
               </div>
             </div>
-            <p class="home-hint">Ohne Name erscheinst du als „Anonym“, ohne PLZ als „Geheim“.</p>
+            <p class="home-hint">Kannst du auch nach der Runde eintragen. Wird in diesem Browser für die nächsten Runden gemerkt.</p>
           </details>
 
           <button id="training-btn" class="home-training" type="button">Erst mal üben? <u>Training ohne Wertung</u></button>
@@ -2254,7 +2279,7 @@
             <button type="button" class="home-more" id="home-ranking-more">Alle ansehen →</button>
           </div>
           <ol class="home-rank" id="home-rank-list"></ol>
-          <div class="home-rank-cta">📍 Dein Bezirk ist noch nicht dabei? <b>Gib deine PLZ ein und spiel für ihn.</b></div>
+          <div class="home-rank-cta">📍 Dein Bezirk ist noch nicht dabei? <b>Spiel eine Runde und trag ihn danach ein.</b></div>
         </section>
 
         <footer class="home-foot">
@@ -2401,6 +2426,17 @@
           <div class="go-stat"><b id="go-questions">0</b><span>Fragen gespielt</span></div>
         </div>
         <div class="go-reveal hidden" id="go-reveal">Richtig war: <b id="go-reveal-answer"></b></div>
+        <div class="go-rank hidden" id="go-rank"></div>
+        <form class="go-claim hidden" id="go-claim" novalidate>
+          <p class="go-claim-title">Für deinen Bezirk eintragen?</p>
+          <p class="go-claim-sub" id="go-claim-sub">Deine Gehirnzellen zählen dann auch für deine Postleitzahl.</p>
+          <div class="go-claim-fields">
+            <input id="go-claim-name" type="text" maxlength="12" placeholder="Dein Name" autocomplete="nickname" aria-label="Name" />
+            <input id="go-claim-plz" type="text" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" placeholder="PLZ" autocomplete="postal-code" aria-label="Postleitzahl" />
+          </div>
+          <button class="go-claim-btn" id="go-claim-btn" type="submit">Eintragen</button>
+          <p class="go-claim-error hidden" id="go-claim-error">Bitte gib eine 5-stellige Postleitzahl ein.</p>
+        </form>
         <div class="go-btns">
           <button id="go-restart-btn" class="go-btn go-btn-primary" type="button">Nochmal spielen</button>
           <button id="go-share-btn" class="go-btn go-btn-outline" type="button">Ergebnis teilen</button>
@@ -2421,7 +2457,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-    import { getFirestore, doc, getDoc, setDoc, addDoc, increment, arrayUnion, collection, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, addDoc, increment, arrayUnion, collection, getDocs, query, orderBy, limit, serverTimestamp, where, getCountFromServer } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDPHZIKKMZWcLsszopgDr4VjosfeXfZJ2s",
@@ -2560,6 +2596,42 @@
         });
       } catch (e) {
         console.warn("Einzelspieler-Score konnte nicht gespeichert werden:", e);
+      }
+    };
+
+    // ── Platzierungen (Stufe 2) ─────────────────────────────────────────
+    // Zähl-Abfragen mit nur einem Ungleich-Filter brauchen keinen eigenen
+    // Composite-Index und kosten pro 1000 Treffer nur einen Lesevorgang.
+    // Platz in der Einzelspieler-Bestenliste: alle Runden mit höherem Score + 1.
+    window.getSoloRank = async function(score) {
+      if (!score || score <= 0) return null;
+      try {
+        const scoresRef = collection(db, "scores");
+        const [higher, all] = await Promise.all([
+          getCountFromServer(query(scoresRef, where("soloScore", ">", score))),
+          getCountFromServer(query(scoresRef, where("soloScore", ">", 0)))
+        ]);
+        return { rank: higher.data().count + 1, total: all.data().count };
+      } catch (e) {
+        console.warn("Platzierung konnte nicht berechnet werden:", e);
+        return null;
+      }
+    };
+
+    // Platz eines Bezirks in der Bezirks-Rangliste (Wettkampf), nach dem Speichern.
+    window.getDistrictRank = async function(plz) {
+      if (!plz) return null;
+      try {
+        const snap = await getDoc(doc(db, "scores", plz));
+        if (!snap.exists()) return null;
+        const data = snap.data();
+        const total = data.scoreClassic || 0;
+        if (!total) return null;
+        const higher = await getCountFromServer(query(collection(db, "scores"), where("scoreClassic", ">", total)));
+        return { rank: higher.data().count + 1, score: total, ort: typeof data.ort === "string" ? data.ort : "" };
+      } catch (e) {
+        console.warn("Bezirks-Platzierung konnte nicht berechnet werden:", e);
+        return null;
       }
     };
 
@@ -2852,7 +2924,15 @@
       goTitle: document.getElementById("go-title"),
       goRecord: document.getElementById("go-record"),
       goReveal: document.getElementById("go-reveal"),
-      goRevealAnswer: document.getElementById("go-reveal-answer")
+      goRevealAnswer: document.getElementById("go-reveal-answer"),
+      goRank: document.getElementById("go-rank"),
+      goClaim: document.getElementById("go-claim"),
+      goClaimSub: document.getElementById("go-claim-sub"),
+      goClaimName: document.getElementById("go-claim-name"),
+      goClaimPlz: document.getElementById("go-claim-plz"),
+      goClaimBtn: document.getElementById("go-claim-btn"),
+      goClaimError: document.getElementById("go-claim-error"),
+      homeProfileSummary: document.getElementById("home-profile-summary")
     };
 
     // ── Sound-Effekte ────────────────────────────────────────────────────
@@ -4323,6 +4403,8 @@
         return;
       }
 
+      saveProfile(rawName, rawPlz);
+
       if (rawPlz) {
         state.plz = rawPlz;
         lookupAndSaveOrtsname(state.plz); // im Hintergrund, blockiert den Spielstart nicht
@@ -4494,14 +4576,7 @@
       if (state.pendingGameOver) {
         state.pendingGameOver = false;
         renderGameOverSummary();
-        if (typeof window.saveScore === "function") {
-          window.saveScore(state.plz, state.totalScore, state.gameMode);
-        }
-        // Zusätzlich zur unveränderten Bezirks-Serie: eigener Einzelspieler-Score,
-        // nur im Klassisch-Modus ohne KI-Fragen.
-        if (state.gameMode === "classic" && typeof window.saveClassicSoloScore === "function") {
-          window.saveClassicSoloScore(state.username, state.plz, state.classicSoloScore);
-        }
+        finishRoundSaving();
         els.goRestartBtn.disabled = true;
         window.setTimeout(() => {
           els.goRestartBtn.disabled = false;
@@ -4523,6 +4598,7 @@
       }
     });
     els.goRestartBtn.addEventListener("click", () => {
+      flushPendingAnonSave();
       resetRun();
       if (isClassicMode()) {
         loadRoundClassic();
@@ -4530,8 +4606,9 @@
         loadRound();
       }
     });
-    els.goHsBtn.addEventListener("click", () => showHighscores());
+    els.goHsBtn.addEventListener("click", () => { flushPendingAnonSave(); showHighscores(); });
     els.goMenuBtn.addEventListener("click", () => {
+      flushPendingAnonSave();
       resetRun();
       showScreen("welcome");
     });
@@ -4605,6 +4682,174 @@
     // Top 3 der Bezirks-Rangliste (Wettkampf) auf der Startseite. Die
     // Firestore-Funktionen kommen aus dem Module-Script und stehen erst
     // nach DOMContentLoaded sicher bereit.
+    // ── Stufe 2: Profil, Speichern nach der Runde, Platzierung ─────────
+    const PROFILE_KEY = "deinquiz_profile";
+
+    function loadProfile() {
+      try {
+        const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+        if (p && typeof p === "object") return { name: String(p.name || "").slice(0, 12), plz: /^\d{5}$/.test(p.plz) ? p.plz : "" };
+      } catch (e) { /* ignoriert */ }
+      return { name: "", plz: "" };
+    }
+
+    function saveProfile(name, plz) {
+      const cleanName = (name || "").trim().slice(0, 12);
+      const cleanPlz = /^\d{5}$/.test(plz || "") ? plz : "";
+      try {
+        if (!cleanName && !cleanPlz) localStorage.removeItem(PROFILE_KEY);
+        else localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: cleanName, plz: cleanPlz }));
+      } catch (e) { /* ignoriert */ }
+      updateProfileSummary();
+    }
+
+    // Startseite: gemerkte Angaben in die Felder übernehmen und im
+    // aufklappbaren Bereich zusammenfassen.
+    function updateProfileSummary() {
+      if (!els.homeProfileSummary) return;
+      const p = loadProfile();
+      if (p.plz) {
+        els.homeProfileSummary.innerHTML = `Du spielst für <b>${escapeHtml(p.plz)}</b>${p.name ? " als " + escapeHtml(p.name) : ""} <span>· ändern</span>`;
+      } else {
+        els.homeProfileSummary.innerHTML = 'Name &amp; PLZ für die Rangliste <span>(optional)</span>';
+      }
+    }
+
+    function applyProfileToInputs() {
+      const p = loadProfile();
+      if (els.usernameInput && !els.usernameInput.value) els.usernameInput.value = p.name;
+      if (els.plzInput && !els.plzInput.value) els.plzInput.value = p.plz;
+      updateProfileSummary();
+    }
+
+    function isRealPlz(plz) {
+      return /^\d{5}$/.test(plz || "");
+    }
+
+    // Momentaufnahme der Runde, damit Speichern/Platzierung nicht von einem
+    // zwischenzeitlichen resetRun() (z.B. "Nochmal spielen") beeinflusst wird.
+    function snapshotRun() {
+      return {
+        mode: state.gameMode,
+        plz: state.plz,
+        username: state.username || "Anonym",
+        total: state.totalScore,
+        solo: state.classicSoloScore
+      };
+    }
+
+    async function saveRunSnapshot(run) {
+      const tasks = [];
+      if (typeof window.saveScore === "function") tasks.push(window.saveScore(run.plz, run.total, run.mode));
+      if (run.mode === "classic" && typeof window.saveClassicSoloScore === "function") {
+        tasks.push(window.saveClassicSoloScore(run.username, run.plz, run.solo));
+      }
+      await Promise.all(tasks);
+    }
+
+    function finishRoundSaving() {
+      const run = snapshotRun();
+      state.pendingAnonSave = null;
+      els.goClaim.classList.add("hidden");
+      els.goRank.classList.add("hidden");
+      els.goRank.innerHTML = "";
+
+      // Wettkampf ohne PLZ: erst anbieten, sich für den Bezirk einzutragen.
+      // Wer das nicht tut, wird beim Verlassen der Auswertung wie bisher
+      // anonym ("Geheim") gespeichert.
+      if (run.mode === "classic" && !isRealPlz(run.plz) && run.solo > 0) {
+        state.pendingAnonSave = run;
+        showClaimForm(run);
+        return;
+      }
+
+      saveRunSnapshot(run).then(() => {
+        if (run.mode === "classic") showRanks(run);
+      });
+    }
+
+    function flushPendingAnonSave() {
+      const run = state.pendingAnonSave;
+      if (!run) return;
+      state.pendingAnonSave = null;
+      saveRunSnapshot(run);
+    }
+
+    function showClaimForm(run) {
+      const p = loadProfile();
+      els.goClaimName.value = run.username && run.username !== "Anonym" ? run.username : p.name;
+      els.goClaimPlz.value = "";
+      els.goClaimError.classList.add("hidden");
+      els.goClaimBtn.disabled = false;
+      els.goClaimBtn.textContent = "Eintragen";
+      els.goClaimSub.textContent = "Deine Gehirnzellen zählen dann auch für deine Postleitzahl.";
+      els.goClaim.classList.remove("hidden");
+      // Schon jetzt zeigen, welcher Platz in der Bestenliste das wäre.
+      if (typeof window.getSoloRank === "function") {
+        window.getSoloRank(run.solo).then(r => {
+          if (!r || state.pendingAnonSave !== run) return;
+          els.goClaimSub.textContent = `Damit landest du auf Platz ${r.rank.toLocaleString("de-DE")} von ${(r.total + 1).toLocaleString("de-DE")} Runden – und deine Gehirnzellen zählen für deine Postleitzahl.`;
+        });
+      }
+    }
+
+    async function claimRun(event) {
+      if (event) event.preventDefault();
+      const run = state.pendingAnonSave;
+      if (!run) return;
+      const name = els.goClaimName.value.trim().slice(0, 12);
+      const plz = els.goClaimPlz.value.trim();
+      if (!isRealPlz(plz)) {
+        els.goClaimError.classList.remove("hidden");
+        els.goClaimPlz.focus();
+        return;
+      }
+      state.pendingAnonSave = null;
+      els.goClaimError.classList.add("hidden");
+      els.goClaimBtn.disabled = true;
+      els.goClaimBtn.textContent = "Wird eingetragen…";
+
+      // Für die nächsten Runden merken – auch in den Feldern der Startseite.
+      saveProfile(name, plz);
+      els.usernameInput.value = name;
+      els.plzInput.value = plz;
+      state.username = name || "Anonym";
+      lookupAndSaveOrtsname(plz);
+
+      const claimed = { ...run, plz, username: name || "Anonym" };
+      await saveRunSnapshot(claimed);
+      els.goClaim.classList.add("hidden");
+      showRanks(claimed, `✓ Eingetragen für ${escapeHtml(plz)}${name ? " als " + escapeHtml(name) : ""}. Wird für die nächsten Runden gemerkt.`);
+    }
+
+    async function showRanks(run, noteHtml) {
+      if (!els.goRank) return;
+      els.goRank.innerHTML = '<p class="go-rank-loading">Platzierung wird berechnet…</p>';
+      els.goRank.classList.remove("hidden");
+      const [solo, district] = await Promise.all([
+        typeof window.getSoloRank === "function" ? window.getSoloRank(run.solo) : null,
+        isRealPlz(run.plz) && typeof window.getDistrictRank === "function" ? window.getDistrictRank(run.plz) : null
+      ]);
+      const lines = [];
+      if (noteHtml) lines.push(`<p class="go-claim-done">${noteHtml}</p>`);
+      if (solo) {
+        lines.push(`<div class="go-rank-line"><span class="go-rank-icon">🏅</span><span>Platz <b>${solo.rank.toLocaleString("de-DE")}</b> von ${solo.total.toLocaleString("de-DE")} Runden in der Bestenliste</span></div>`);
+      }
+      if (district) {
+        const name = [run.plz, district.ort].filter(Boolean).join(" ");
+        lines.push(`<div class="go-rank-line"><span class="go-rank-icon">📍</span><span>${escapeHtml(name)} steht auf Platz <b>${district.rank.toLocaleString("de-DE")}</b> der Bezirks-Rangliste</span></div>`);
+      }
+      if (!lines.length) {
+        els.goRank.classList.add("hidden");
+        els.goRank.innerHTML = "";
+        return;
+      }
+      els.goRank.innerHTML = lines.join("");
+    }
+
+    window.addEventListener("pagehide", flushPendingAnonSave);
+    if (els.goClaim) els.goClaim.addEventListener("submit", claimRun);
+
     async function loadHomeRanking() {
       if (typeof window.loadHighscores !== "function" || !els.homeRankList) return;
       const rows = (await window.loadHighscores("classic")).filter(r => r.plz && r.score > 0).slice(0, 3);
@@ -4624,6 +4869,7 @@
       loadHomeRanking();
     }
 
+    applyProfileToInputs();
     loadQuestionsFromAPI();
   </script>
 </body>
