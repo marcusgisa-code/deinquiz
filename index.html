@@ -2230,7 +2230,7 @@
     .daily-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
     .daily-head .daily-tag { font: 700 12px/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--coral); }
     .daily-head .daily-close { margin-left: auto; background: none; border: 0; cursor: pointer; font: 600 14px/1 var(--font-body); color: var(--text-muted); padding: 8px; }
-    .daily-progress { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: 12px; }
+    .daily-progress { display: grid; grid-template-columns: repeat(var(--daily-total, 5), 1fr); gap: 5px; margin-bottom: 12px; }
     .daily-progress i { height: 6px; border-radius: 9px; background: #E2DCCD; }
     .daily-progress i.ok { background: var(--ok); }
     .daily-progress i.bad { background: var(--bad); }
@@ -2325,7 +2325,7 @@
           <div class="daily-cal"><b id="daily-cal-month">DEZ</b><span id="daily-cal-day">2</span></div>
           <div>
             <h3 id="daily-card-title">Tagesquiz<span class="daily-new">NEU</span></h3>
-            <p id="daily-card-text">10 Fragen zu den aktuellen Nachrichten – für alle gleich, jeden Tag neu.</p>
+            <p id="daily-card-text">5 Fragen zu den aktuellen Nachrichten – für alle gleich, jeden Tag neu.</p>
           </div>
           <button type="button" class="daily-btn is-primary" id="daily-card-btn">Heutiges Tagesquiz spielen</button>
         </section>
@@ -4989,10 +4989,12 @@
     function dailyNumber(date) {
       return Math.round((Date.parse(date) - Date.parse(DAILY_LAUNCH)) / 86400000) + 1;
     }
-    function loadDailyResult(date) {
+    // Gilt nur, wenn Datum UND Fragenanzahl passen (das Quiz kann per Admin
+    // neu erzeugt oder um einzelne Fragen gekürzt worden sein).
+    function loadDailyResult(date, total) {
       try {
         const r = JSON.parse(localStorage.getItem(DAILY_RESULT_KEY) || "null");
-        return r && r.date === date && Array.isArray(r.results) ? r : null;
+        return r && r.date === date && Array.isArray(r.results) && r.results.length === total ? r : null;
       } catch (e) { return null; }
     }
     function saveDailyResult(date, results) {
@@ -5018,7 +5020,7 @@
       $d("daily-cal-month").textContent = d.toLocaleDateString("de-DE", { month: "short" }).replace(".", "").toUpperCase();
       $d("daily-cal-day").textContent = String(d.getDate());
       const nr = dailyNumber(data.date);
-      const done = loadDailyResult(data.date);
+      const done = loadDailyResult(data.date, data.questions.length);
       const btn = $d("daily-card-btn");
       if (done) {
         const ok = done.results.filter(Boolean).length;
@@ -5037,7 +5039,7 @@
 
     function startDaily() {
       if (!daily.data) return;
-      const done = loadDailyResult(daily.data.date);
+      const done = loadDailyResult(daily.data.date, daily.data.questions.length);
       showScreen("daily");
       window.scrollTo({ top: 0 });
       if (done) {
@@ -5055,6 +5057,7 @@
 
     function renderDailyProgress() {
       const total = daily.data.questions.length;
+      $d("daily-progress").style.setProperty("--daily-total", String(total));
       $d("daily-progress").innerHTML = Array.from({ length: total }, (_, i) => {
         const cls = i < daily.results.length ? (daily.results[i] ? "ok" : "bad") : (i === daily.idx ? "now" : "");
         return `<i class="${cls}"></i>`;

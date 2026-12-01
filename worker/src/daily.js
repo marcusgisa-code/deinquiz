@@ -9,8 +9,8 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import * as z from "zod/v4";
 
 const MODEL = "claude-opus-5-5";
-const QUESTIONS_PER_DAY = 10;
-const CANDIDATES = 15; // mehr anfordern, damit nach der Prüfung (u. a. Beleg-Check) 10 übrig bleiben
+const QUESTIONS_PER_DAY = 5;
+const CANDIDATES = 9; // mehr anfordern, damit nach der Prüfung (u. a. Beleg-Check) 5 übrig bleiben
 
 const FEED_BASE = "https://news.google.com/rss";
 const FEED_PARAMS = "hl=de&gl=DE&ceid=DE:de";
@@ -139,7 +139,7 @@ Faktentreue geht vor allem anderen. Die Fragen werden ohne menschliche Prüfung 
 
 Themenwahl:
 - Bevorzuge die wichtigsten Meldungen: In der Rubrik „Top“ stehen die wichtigsten zuerst.
-- Mische die Themen: höchstens 4 Fragen zu Politik und Welt zusammen. Mindestens 2 Fragen zu Sport und mindestens 2 zu Kultur & Unterhaltung, sofern die Liste passende Meldungen enthält, außerdem je mindestens eine zu Wirtschaft sowie Wissenschaft & Technik. Pro Ereignis höchstens eine Frage – manche Ereignisse stehen mehrfach in der Liste (z. B. in „Top“ und in einer Rubrik).
+- Mische die Themen: höchstens 3 Fragen zu Politik und Welt zusammen, außerdem je mindestens eine zu Sport, Kultur & Unterhaltung, Wirtschaft sowie Wissenschaft & Technik, sofern die Liste passende Meldungen enthält. Pro Ereignis höchstens eine Frage – manche Ereignisse stehen mehrfach in der Liste (z. B. in „Top“ und in einer Rubrik).
 - Lass Meldungen über Tote, Verletzte, Gewalt, Verbrechen, Unfälle, Katastrophen, Kriegsopfer, Terror oder Krankheitsschicksale weg. Ein Spaß-Quiz darf kein Leid abfragen. Politische oder diplomatische Fakten zu Konflikten sind in Ordnung, solange sie ohne Opfer auskommen.
 - Keine Fragen über Privatpersonen, die nicht öffentlich bekannt sind.
 
@@ -237,10 +237,10 @@ export function validateQuestions(raw, headlines, date) {
 
 // Wählt aus den gültigen Kandidaten (nach Wichtigkeit sortiert) die Tagesfragen:
 // je eine zu Sport, Kultur, Wirtschaft und Technik (falls vorhanden), höchstens
-// 4 zu Politik/Welt, der Rest nach Wichtigkeit. Reihenfolge bleibt erhalten.
+// 2 zu Politik/Welt, der Rest nach Wichtigkeit. Reihenfolge bleibt erhalten.
 const REQUIRED = ["Sport", "Kultur & Unterhaltung", "Wirtschaft", "Wissenschaft & Technik"];
 const HARD_NEWS = new Set(["Politik", "Welt"]);
-const MAX_HARD_NEWS = 4;
+const MAX_HARD_NEWS = 2;
 
 function selectMix(valid) {
   const picked = new Set();
